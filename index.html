@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-font="md">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f3f4f6" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>刷题</title>
+    <script>
+      // 在样式加载前恢复主题和字号，避免刷新时闪一下
+      try {
+        var saved = JSON.parse(localStorage.getItem("quiz.app.v2") || "{}");
+        var s = saved.settings || {};
+        if (s.theme) document.documentElement.dataset.theme = s.theme;
+        if (s.font) document.documentElement.dataset.font = s.font;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app"></div>
+    <div id="overlayRoot"></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+    <script src="data/questions.js"></script>
+    <script src="data/explanations.js"></script>
+    <script src="assets/quiz-core.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>
