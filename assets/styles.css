@@ -458,6 +458,125 @@ p {
   text-align: center;
 }
 
+/* ---------- 搜题 ---------- */
+.search-entry {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 44px;
+  margin: -4px 0 14px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+  text-align: left;
+  font-size: var(--fs-ui);
+}
+
+.search-entry:hover {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+}
+
+.search-entry-icon {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.search-entry-text {
+  flex: 1;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 0 12px;
+  margin-bottom: 10px;
+}
+
+.search-box:focus-within {
+  border-color: var(--accent);
+}
+
+.search-box-icon {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-opt);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: var(--muted);
+}
+
+.search-summary {
+  margin: 4px 2px 10px;
+  color: var(--muted);
+  font-size: var(--fs-small);
+}
+
+.search-item .list-stem {
+  margin-top: 2px;
+}
+
+.search-item mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.search-page .filter-row {
+  margin-bottom: 4px;
+}
+
+.search-detail {
+  max-width: 680px;
+}
+
+.search-detail .q-stem {
+  margin-top: 10px;
+}
+
+.search-detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.search-detail-actions .btn:last-child {
+  grid-column: 1 / -1;
+}
+
+.install-steps {
+  margin: 12px 0 0;
+  padding-left: 22px;
+  line-height: 1.9;
+}
+
+.install-steps li {
+  margin-bottom: 6px;
+}
+
 /* ---------- 浮层 / 底部面板 ---------- */
 .overlay {
   position: fixed;
@@ -1729,6 +1848,20 @@ p {
 
 body.overlay-open {
   overflow: hidden;
+}
+
+@supports (padding: env(safe-area-inset-top)) {
+  .app {
+    padding-top: calc(22px + env(safe-area-inset-top));
+  }
+}
+
+@media (max-width: 640px) {
+  @supports (padding: env(safe-area-inset-top)) {
+    .app {
+      padding-top: calc(14px + env(safe-area-inset-top));
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-/* 刷题程序主逻辑：极简刷题、错题本、收藏、主题、字号、备份。 */
+﻿/* 刷题程序主逻辑：极简刷题、错题本、收藏、主题、字号、备份。 */
 (function () {
   "use strict";
 
@@ -8,6 +8,9 @@
   var ALL = (BANK && BANK.questions) || [];
   var BY_ID = Object.create(null);
   ALL.forEach(function (q) { BY_ID[q.id] = q; });
+  var SEARCH_INDEX = ALL.map(function (q, index) {
+    return { q: q, index: index, stem: searchKey(q.stem), all: buildSearchText(q) };
+  });
 
   var STORAGE_KEY = "quiz.app.v2";
   var THEME_ORDER = ["light", "dark", "eye"];
@@ -18,6 +21,7 @@
   var FONT_NAMES = { sm: "小", md: "标准", lg: "大", xl: "特大" };
   var TYPES = ["single", "multi", "judge", "fill", "short"];
   var DEFAULT_FILTER = { bank: "all", type: "all", count: 20, order: "random", mode: "practice" };
+  var AUTO_NEXT_DELAY = 220;
 
   var app = document.getElementById("app");
   var overlayRoot = document.getElementById("overlayRoot");
@@ -28,12 +32,19 @@
     start: Object.assign({}, DEFAULT_FILTER, state.filter || {}),
     wrong: { bank: "all", type: "all" },
     fav: { bank: "all", type: "all" },
+    search: { q: "", bank: "all", type: "all" },
     currentWrongIds: [],
     currentFavIds: []
   };
   var pendingConfirm = null;
   var autoNextTimer = null;
+  var deferredInstallPrompt = null;
   var lastRoute = "";
+
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
 
   /* ---------------- 基础工具 ---------------- */
 
@@ -196,6 +207,206 @@
     return Math.round((correct / answered) * 100) + "%";
   }
 
+  /* ---------------- 搜题 ---------------- */
+
+  function searchKey(text) {
+    return String(text == null ? "" : text).toLowerCase().replace(/\s+/g, "");
+  }
+
+  function buildSearchText(q) {
+    var parts = [q.stem || ""];
+    (q.options || []).forEach(function (o) { parts.push(o.text || ""); });
+    if (q.type === "fill") parts.push((q.answerParts || []).join(" "));
+    else parts.push(q.answer || "");
+    return searchKey(parts.join(" "));
+  }
+
+  function queryTokens() {
+    return String(ui.search.q || "")
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .map(searchKey)
+      .filter(Boolean);
+  }
+
+  function escapeRegExp(text) {
+    return String(text).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function highlightText(text, tokens) {
+    if (!tokens || !tokens.length) return esc(text);
+    var pattern = new RegExp("(" + tokens.map(escapeRegExp).join("|") + ")", "gi");
+    var source = String(text == null ? "" : text);
+    var out = "";
+    var last = 0;
+    var match;
+    while ((match = pattern.exec(source))) {
+      out += esc(source.slice(last, match.index)) + "<mark>" + esc(match[0]) + "</mark>";
+      last = match.index + match[0].length;
+      if (match.index === pattern.lastIndex) pattern.lastIndex += 1;
+    }
+    return out + esc(source.slice(last));
+  }
+
+  function truncateText(text, max) {
+    var s = String(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    return s.length > max ? s.slice(0, max) + "……" : s;
+  }
+
+  function getSearchResults() {
+    var tokens = queryTokens();
+    var filter = ui.search;
+    if (!tokens.length) return { items: [], total: 0, tokens: tokens };
+    var items = [];
+    SEARCH_INDEX.forEach(function (entry) {
+      var q = entry.q;
+      if (filter.bank !== "all" && q.bankId !== filter.bank) return;
+      if (filter.type !== "all" && q.type !== filter.type) return;
+      if (!tokens.every(function (t) { return entry.all.indexOf(t) !== -1; })) return;
+      var inStem = tokens.every(function (t) { return entry.stem.indexOf(t) !== -1; });
+      items.push({ q: q, rank: inStem ? 2 : 1, index: entry.index });
+    });
+    items.sort(function (a, b) {
+      return b.rank - a.rank || a.index - b.index;
+    });
+    return { items: items.slice(0, 80), total: items.length, tokens: tokens };
+  }
+
+  function searchSummaryHtml(total, tokens) {
+    if (!tokens.length) return "输入关键词，搜索 " + ALL.length + " 道题";
+    if (!total) return "没有找到相关题目";
+    return "共 " + total + " 条" + (total > 80 ? "，显示前 80 条" : "");
+  }
+
+  function searchResultItemHtml(q, tokens) {
+    var fav = state.favorites.indexOf(q.id) !== -1;
+    return '<div class="list-item search-item">' +
+      '<div class="list-meta"><span class="tag">' + CORE.typeLabel(q.type) + '</span><span class="tag tag-plain">' + esc(q.bank) + "</span></div>" +
+      '<div class="list-stem">' + highlightText(q.stem, tokens) + "</div>" +
+      '<div class="list-answer">' + answerLabel(q) + "：<b>" + esc(truncateText(CORE.correctText(q), 110)) + "</b></div>" +
+      '<div class="list-actions">' +
+        '<button class="btn btn-text" type="button" data-action="search-view" data-id="' + q.id + '">查看</button>' +
+        '<button class="btn btn-text" type="button" data-action="search-practice" data-id="' + q.id + '">练这题</button>' +
+        '<button class="btn btn-text" type="button" data-action="search-fav" data-id="' + q.id + '">' + (fav ? "★ 已收藏" : "☆ 收藏") + "</button>" +
+      "</div>" +
+      "</div>";
+  }
+
+  function searchResultsHtml() {
+    var result = getSearchResults();
+    if (!result.tokens.length) {
+      return '<div class="empty">输入题干、选项或答案里的关键词开始搜索。</div>';
+    }
+    if (!result.items.length) {
+      return '<div class="empty">没有找到相关题目，换个关键词试试。</div>';
+    }
+    return '<div class="list">' + result.items.map(function (item) {
+      return searchResultItemHtml(item.q, result.tokens);
+    }).join("") + "</div>";
+  }
+
+  function renderSearch() {
+    var result = getSearchResults();
+    var bankOptions = '<option value="all"' + (ui.search.bank === "all" ? " selected" : "") + ">全部题库</option>" +
+      BANK.banks.map(function (b) {
+        return '<option value="' + b.id + '"' + (ui.search.bank === b.id ? " selected" : "") + ">" + esc(b.name) + "</option>";
+      }).join("");
+    var typeOptions = '<option value="all"' + (ui.search.type === "all" ? " selected" : "") + ">全部题型</option>" +
+      TYPES.map(function (t) {
+        return '<option value="' + t + '"' + (ui.search.type === t ? " selected" : "") + ">" + CORE.typeLabel(t) + "</option>";
+      }).join("");
+
+    return '<div class="practice search-page">' +
+      '<div class="practice-bar">' +
+        '<button class="icon-btn" type="button" data-action="home" aria-label="返回">←</button>' +
+        '<div class="progress-wrap"><span class="progress-text">搜题</span></div>' +
+        '<div class="bar-actions">' +
+          '<button class="icon-btn" type="button" data-action="font-sheet" title="字号">Aa</button>' +
+          '<button class="icon-btn" type="button" data-action="cycle-theme" title="切换主题" data-theme-quick>' + (THEME_CHARS[state.settings.theme] || "日") + "</button>" +
+        "</div>" +
+      "</div>" +
+      '<div class="search-box"><span class="search-box-icon" aria-hidden="true">搜</span>' +
+        '<input class="search-input" id="searchInput" type="search" value="' + esc(ui.search.q) + '" placeholder="搜题干、选项、答案" autocomplete="off" />' +
+      "</div>" +
+      '<div class="filter-row">' +
+        '<select class="select" data-list-filter data-list="search" data-key="bank">' + bankOptions + "</select>" +
+        '<select class="select" data-list-filter data-list="search" data-key="type">' + typeOptions + "</select>" +
+      "</div>" +
+      '<div class="search-summary" id="searchSummary">' + searchSummaryHtml(result.total, result.tokens) + "</div>" +
+      '<div id="searchResults">' + searchResultsHtml() + "</div>" +
+      "</div>";
+  }
+
+  function updateSearchResultsOnly() {
+    var box = document.getElementById("searchResults");
+    var summary = document.getElementById("searchSummary");
+    var result = getSearchResults();
+    if (box) box.innerHTML = searchResultsHtml();
+    if (summary) summary.textContent = searchSummaryHtml(result.total, result.tokens);
+  }
+
+  function bindSearchInput() {
+    var input = document.getElementById("searchInput");
+    if (!input) return;
+    input.addEventListener("input", function () {
+      ui.search.q = input.value;
+      updateSearchResultsOnly();
+    });
+  }
+
+  function toggleFavoriteId(id) {
+    var q = BY_ID[id];
+    if (!q) return;
+    var idx = state.favorites.indexOf(id);
+    if (idx === -1) {
+      state.favorites.push(id);
+      toast("已收藏");
+    } else {
+      state.favorites.splice(idx, 1);
+      toast("已取消收藏");
+    }
+    save();
+    if (getRoute() === "search") render();
+    if (overlayRoot.querySelector(".search-detail")) openSearchDetail(id);
+  }
+
+  function openSearchDetail(id) {
+    var q = BY_ID[id];
+    if (!q) return;
+    var body = questionImagesHtml(q);
+    if (q.type === "single" || q.type === "multi") {
+      body += '<div class="options">' + (q.options || []).map(function (o) {
+        var correct = String(q.answer).indexOf(o.key) !== -1;
+        return '<div class="option' + (correct ? " correct" : "") + '">' +
+          '<span class="option-key">' + o.key + "</span>" +
+          '<span class="option-text">' + esc(o.text) + "</span>" +
+          (correct ? '<span class="option-mark good">✓</span>' : "") +
+          "</div>";
+      }).join("") + "</div>";
+      body += '<div class="feedback"><div class="answer-line">' + answerLabel(q) + "：<b>" + esc(CORE.correctText(q)) + "</b></div></div>";
+    } else if (q.type === "judge") {
+      body += '<div class="feedback"><div class="answer-line">' + answerLabel(q) + "：<b>" + esc(CORE.correctText(q)) + "</b></div></div>";
+    } else {
+      body += '<div class="reference"><div class="reference-label">' + answerLabel(q) + '</div><div class="reference-body">' + esc(CORE.correctText(q)) + "</div></div>";
+    }
+    body += explanationHtml(q, true);
+    var fav = state.favorites.indexOf(q.id) !== -1;
+
+    openOverlay(
+      '<div class="sheet-head"><div><h2>题目详情</h2><div class="sheet-sub">' + CORE.typeLabel(q.type) + " · " + esc(q.bank) + "</div></div>" +
+      '<button class="icon-btn" type="button" data-close aria-label="关闭">×</button></div>' +
+      '<h2 class="q-stem">' + highlightText(q.stem, queryTokens()) + "</h2>" +
+      body +
+      '<div class="sheet-foot search-detail-actions">' +
+        '<button class="btn btn-primary" type="button" data-action="search-practice" data-id="' + q.id + '">练这题</button>' +
+        '<button class="btn btn-ghost" type="button" data-action="search-fav" data-id="' + q.id + '">' + (fav ? "★ 已收藏" : "☆ 收藏") + "</button>" +
+        '<button class="btn btn-text" type="button" data-close>关闭</button>' +
+      "</div>",
+      "search-detail"
+    );
+  }
+
   function getExplanation(q) {
     var v = EXPL[q.id];
     if (!v) return "";
@@ -318,6 +529,115 @@
     );
   }
 
+  /* ---------------- PWA / 安装到桌面 ---------------- */
+
+  function isStandaloneMode() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+  }
+
+  function isIOSDevice() {
+    var ua = navigator.userAgent || "";
+    return /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function isAndroidDevice() {
+    return /Android/i.test(navigator.userAgent || "");
+  }
+
+  function isWeChatBrowser() {
+    return /MicroMessenger/i.test(navigator.userAgent || "");
+  }
+
+  function isIOSSafari() {
+    var ua = navigator.userAgent || "";
+    if (isWeChatBrowser()) return false;
+    if (/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(ua)) return false;
+    return /Safari/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
+  function shouldShowInstallButton() {
+    if (isStandaloneMode()) return false;
+    return !!deferredInstallPrompt || isIOSDevice() || isAndroidDevice();
+  }
+
+  function installButtonHtml() {
+    if (!shouldShowInstallButton()) return "";
+    return '<button class="icon-btn" type="button" data-action="install-app" title="安装到桌面" aria-label="安装到桌面">装</button>';
+  }
+
+  function installButtonLabel() {
+    if (isStandaloneMode()) return "已安装";
+    if (deferredInstallPrompt) return "安装";
+    if (isIOSDevice() || isAndroidDevice()) return "查看步骤";
+    return "查看说明";
+  }
+
+  function installStatusText() {
+    if (isStandaloneMode()) return "已从桌面图标打开";
+    if (isIOSDevice()) return "用 Safari 分享 → 添加到主屏幕";
+    if (isAndroidDevice()) return "用 Chrome/Edge 安装，支持离线";
+    return "手机浏览器支持；电脑可用 Chrome/Edge 安装";
+  }
+
+  function showInstallHelp() {
+    if (isStandaloneMode()) {
+      openOverlay(
+        '<div class="sheet-head"><div><h2>已经安装</h2><div class="sheet-sub">当前是桌面独立窗口</div></div>' +
+        '<button class="icon-btn" type="button" data-close aria-label="关闭">×</button></div>' +
+        '<p class="muted" style="line-height:1.8">可以直接从主屏幕图标打开，不需要浏览器地址栏。</p>' +
+        '<div class="sheet-foot"><button class="btn btn-ghost btn-block" type="button" data-close>关闭</button></div>',
+        "install-sheet"
+      );
+      return;
+    }
+
+    var steps = "";
+    if (isIOSDevice()) {
+      if (isWeChatBrowser()) {
+        steps = '<ol class="install-steps"><li>点右上角 <b>···</b>。</li><li>选择“在 Safari 中打开”。</li><li>在 Safari 中点分享按钮，选择“添加到主屏幕”。</li></ol>';
+      } else if (!isIOSSafari()) {
+        steps = '<p class="muted" style="line-height:1.8">当前不是 Safari。请用 iPhone 自带的 <b>Safari</b> 打开本页，再添加到主屏幕。</p>';
+      } else {
+        steps = '<ol class="install-steps"><li>点 Safari 底部工具栏的<b>分享</b>按钮（方框向上箭头）。</li><li>向下找到并选择<b>“添加到主屏幕”</b>。</li><li>点右上角<b>“添加”</b>，之后从桌面图标打开。</li></ol>';
+      }
+    } else if (isAndroidDevice()) {
+      steps = '<ol class="install-steps"><li>用 <b>Chrome 或 Edge</b> 打开本页。</li><li>点浏览器右上角菜单，选择<b>“安装应用”</b>或<b>“添加到主屏幕”</b>。</li><li>确认安装后，从桌面图标打开。</li></ol>' +
+        (isWeChatBrowser() ? '<p class="muted small">微信内置浏览器不能直接安装，请先在浏览器中打开。</p>' : "");
+    } else {
+      steps = '<p class="muted" style="line-height:1.8">手机请用 Safari（iPhone）或 Chrome/Edge（Android）打开。电脑 Chrome/Edge 可点地址栏右侧的安装图标。</p>';
+    }
+
+    openOverlay(
+      '<div class="sheet-head"><div><h2>安装到桌面</h2><div class="sheet-sub">安装后可离线刷题</div></div>' +
+      '<button class="icon-btn" type="button" data-close aria-label="关闭">×</button></div>' +
+      steps +
+      '<div class="sheet-foot"><button class="btn btn-ghost btn-block" type="button" data-close>知道了</button></div>',
+      "install-sheet"
+    );
+  }
+
+  async function installApp() {
+    if (isStandaloneMode()) {
+      showInstallHelp();
+      return;
+    }
+    if (deferredInstallPrompt) {
+      var prompt = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        prompt.prompt();
+        await prompt.userChoice;
+      } catch (error) {
+        showInstallHelp();
+      }
+      if (getRoute() === "home" || getRoute() === "settings") render();
+      return;
+    }
+    showInstallHelp();
+  }
+
   /* ---------------- 首页 ---------------- */
 
   function bankTypeText(bankName) {
@@ -364,11 +684,16 @@
       '<header class="home-head">' +
         '<div class="brand"><h1>刷题</h1><div class="brand-meta">' + BANK.total + " 题 · " + TYPES.length + " 种题型</div></div>" +
         '<div class="head-actions">' +
+          installButtonHtml() +
           '<button class="icon-btn" type="button" data-action="font-sheet" title="字号">Aa</button>' +
           '<button class="icon-btn" type="button" data-action="cycle-theme" title="切换主题" data-theme-quick>' + (THEME_CHARS[state.settings.theme] || "日") + "</button>" +
           '<button class="icon-btn" type="button" data-action="settings" title="设置">设</button>' +
         "</div>" +
       "</header>" +
+      '<button class="search-entry" type="button" data-action="search">' +
+        '<span class="search-entry-icon" aria-hidden="true">搜</span>' +
+        '<span class="search-entry-text">搜题干、选项、答案</span>' +
+      "</button>" +
       '<section class="stats">' +
         '<div class="stat"><span>今日题数</span><strong>' + today.answered + "</strong></div>" +
         '<div class="stat"><span>今日正确率</span><strong class="' + (today.answered && today.correct / today.answered >= 0.6 ? "good" : "") + '">' + accuracyText(today.answered, today.correct) + "</strong></div>" +
@@ -814,7 +1139,7 @@
     render();
     if (res.correct && state.settings.autoNext && s.index < s.ids.length - 1) {
       clearTimeout(autoNextTimer);
-      autoNextTimer = setTimeout(function () { nextQuestion(); }, 520);
+      autoNextTimer = setTimeout(function () { nextQuestion(); }, AUTO_NEXT_DELAY);
     }
   }
 
@@ -1173,6 +1498,8 @@
           '<div class="setting-control"><div class="font-grid">' + fontCardsHtml() + "</div></div></div>" +
         '<div class="setting-row"><div class="setting-main"><div class="setting-title">答对自动下一题</div><div class="setting-desc">单选、判断答对后自动跳；大题不跳</div></div>' +
           '<div class="setting-control"><button class="toggle' + (state.settings.autoNext ? " on" : "") + '" type="button" data-action="toggle-auto-next" aria-label="答对自动下一题"></button></div></div>' +
+        '<div class="setting-row"><div class="setting-main"><div class="setting-title">安装到桌面</div><div class="setting-desc">' + esc(installStatusText()) + '</div></div>' +
+          '<div class="setting-control"><button class="btn btn-soft" type="button" data-action="install-app">' + esc(installButtonLabel()) + "</button></div></div>" +
       "</section>" +
       '<section class="settings-card">' +
         '<div class="setting-row"><div class="setting-main"><div class="setting-title">今日</div><div class="setting-desc">' + today.answered + " 题 · 正确率 " + accuracyText(today.answered, today.correct) + "</div></div></div>" +
@@ -1263,7 +1590,7 @@
   function getRoute() {
     var hash = (location.hash || "").replace(/^#\/?/, "");
     if (!hash) return "home";
-    return ["home", "practice", "result", "wrong", "favorites", "settings"].indexOf(hash) !== -1 ? hash : "home";
+    return ["home", "practice", "result", "wrong", "favorites", "settings", "search"].indexOf(hash) !== -1 ? hash : "home";
   }
 
   function navigate(route) {
@@ -1326,6 +1653,21 @@
         break;
       case "favorites":
         navigate("favorites");
+        break;
+      case "search":
+        navigate("search");
+        break;
+      case "search-view":
+        if (el) openSearchDetail(el.getAttribute("data-id"));
+        break;
+      case "search-practice":
+        if (el) startFromIds([el.getAttribute("data-id")], "practice", { mode: "practice" });
+        break;
+      case "search-fav":
+        if (el) toggleFavoriteId(el.getAttribute("data-id"));
+        break;
+      case "install-app":
+        installApp();
         break;
       case "font-sheet":
         openFontSheet();
@@ -1504,6 +1846,15 @@
       return;
     }
     if (overlayRoot.querySelector(".sheet")) return;
+    if (e.key === "/" && getRoute() === "home" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault();
+      navigate("search");
+      setTimeout(function () {
+        var input = document.getElementById("searchInput");
+        if (input) input.focus();
+      }, 80);
+      return;
+    }
     if (getRoute() !== "practice") return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
@@ -1605,6 +1956,7 @@
   function bindDynamic() {
     bindFillInputs();
     bindListSearch();
+    bindSearchInput();
     bindImportFile();
   }
 
@@ -1641,6 +1993,9 @@
     } else if (route === "settings") {
       html = renderSettings();
       document.title = "设置 · 刷题";
+    } else if (route === "search") {
+      html = renderSearch();
+      document.title = "搜题 · 刷题";
     }
     app.innerHTML = html;
     bindDynamic();
@@ -1661,6 +2016,21 @@
       closeOverlay();
       render();
     });
+    window.addEventListener("beforeinstallprompt", function (event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (getRoute() === "home" || getRoute() === "settings") render();
+    });
+    window.addEventListener("appinstalled", function () {
+      deferredInstallPrompt = null;
+      toast("已安装到桌面");
+      if (getRoute() === "home" || getRoute() === "settings") render();
+    });
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register("./sw.js").catch(function (error) {
+        console.warn("Service worker registration failed", error);
+      });
+    }
     if (!location.hash) history.replaceState(null, "", "#/home");
     render();
   }
@@ -1674,7 +2044,17 @@
     startFromIds: startFromIds,
     setTheme: setTheme,
     setFont: setFont,
-    getRoute: getRoute
+    getRoute: getRoute,
+    installHelp: showInstallHelp,
+    installInfo: function () {
+      return {
+        standalone: isStandaloneMode(),
+        ios: isIOSDevice(),
+        android: isAndroidDevice(),
+        wechat: isWeChatBrowser(),
+        canPrompt: !!deferredInstallPrompt
+      };
+    }
   };
 
   if (document.readyState === "loading") {
