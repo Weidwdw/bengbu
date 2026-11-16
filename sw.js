@@ -1,5 +1,5 @@
 /* 刷题 PWA 离线缓存。更新程序时请同步修改 CACHE_NAME。 */
-const CACHE_NAME = "quiz-pwa-v5";
+const CACHE_NAME = "quiz-pwa-v6";
 
 const APP_SHELL = [
   "./",
@@ -53,38 +53,32 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  const networkFirst =
-    request.mode === "navigate" ||
-    /\.(?:html|js|json|css|webmanifest)$/i.test(url.pathname);
+  // 先返回缓存里的外壳，网络更新在后台进行；弱网时也不会卡白屏。
+  const cachePromise = caches.open(CACHE_NAME);
+  const networkPromise = fetch(request)
+    .then((response) => {
+      if (response && response.ok) {
+        cachePromise.then((cache) => cache.put(request, response.clone())).catch(() => {});
+      }
+      return response;
+    })
+    .catch(() => null);
+  event.waitUntil(networkPromise);
 
   event.respondWith(
     (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      if (networkFirst) {
-        try {
-          const response = await fetch(request);
-          if (response && response.ok) cache.put(request, response.clone());
-          return response;
-        } catch (error) {
-          const cached = await cache.match(request);
-          if (cached) return cached;
-          if (request.mode === "navigate") {
-            const shell = await cache.match("./index.html");
-            if (shell) return shell;
-          }
-          return Response.error();
-        }
-      }
-
+      const cache = await cachePromise;
       const cached = await cache.match(request);
       if (cached) return cached;
-      try {
-        const response = await fetch(request);
-        if (response && response.ok) cache.put(request, response.clone());
-        return response;
-      } catch (error) {
-        return Response.error();
+
+      if (request.mode === "navigate") {
+        const shell = await cache.match("./index.html");
+        if (shell) return shell;
       }
+
+      const response = await networkPromise;
+      if (response) return response;
+      return Response.error();
     })()
   );
 });
