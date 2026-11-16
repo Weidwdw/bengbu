@@ -1,5 +1,5 @@
 /* 刷题 PWA 离线缓存。更新程序时请同步修改 CACHE_NAME。 */
-const CACHE_NAME = "quiz-pwa-v2";
+const CACHE_NAME = "quiz-pwa-v5";
 
 const APP_SHELL = [
   "./",
@@ -10,11 +10,9 @@ const APP_SHELL = [
   "./assets/app.js",
   "./data/questions.js",
   "./data/questions.json",
-  "./data/explanations.js",
-  "./data/explanations.json",
   "./data/images/19fae2a55d81-1.png",
-  "./data/images/19fae2a55d81-2.jpeg",
   "./data/images/757751ee7647-1.png",
+  "./data/images/757751ee7647-2.jpeg",
   "./data/images/7b2b5f97fb59-1.jpeg",
   "./data/images/a8724919cc3c-1.jpeg",
   "./icons/icon-192.png",

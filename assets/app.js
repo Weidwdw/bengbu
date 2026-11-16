@@ -1,16 +1,18 @@
-﻿/* 刷题程序主逻辑：极简刷题、错题本、收藏、主题、字号、备份。 */
+/* 刷题程序主逻辑：极简刷题、错题本、收藏、主题、字号、备份。 */
 (function () {
   "use strict";
 
   var BANK = window.QUIZ_BANK;
   var CORE = window.QuizCore;
-  var EXPL = window.AI_EXPLANATIONS || {};
   var ALL = (BANK && BANK.questions) || [];
   var BY_ID = Object.create(null);
   ALL.forEach(function (q) { BY_ID[q.id] = q; });
   var SEARCH_INDEX = ALL.map(function (q, index) {
     return { q: q, index: index, stem: searchKey(q.stem), all: buildSearchText(q) };
   });
+  var explanationState = "idle";
+  var explanationLoadPromise = null;
+  var EXPLANATION_VERSION = "2026-11-16-2";
 
   var STORAGE_KEY = "quiz.app.v2";
   var THEME_ORDER = ["light", "dark", "eye"];
@@ -408,16 +410,86 @@
   }
 
   function getExplanation(q) {
-    var v = EXPL[q.id];
+    var source = window.AI_EXPLANATIONS || {};
+    var v = source[q.id];
     if (!v) return "";
     if (typeof v === "string") return v;
     return v.text || "";
   }
 
+  function explanationStatusText() {
+    if (explanationState === "offline") return "离线模式：未加载 AI 解析，联网后会自动加载。";
+    if (explanationState === "loading" || explanationState === "idle") return "AI 解析正在加载……";
+    if (explanationState === "error") return "AI 解析加载失败，联网后重试。";
+    return "本题暂无详细解析。";
+  }
+
+  function canLoadExplanations() {
+    return location.protocol === "file:" || navigator.onLine !== false;
+  }
+
+  function refreshExplanations() {
+    var route = getRoute();
+    var active = document.activeElement;
+    var typing = active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName);
+    if (typing) return;
+    if (route === "practice" || route === "wrong" || route === "favorites" || route === "settings") {
+      render();
+    }
+  }
+
+  function loadExplanations() {
+    if (window.AI_EXPLANATIONS) {
+      explanationState = "loaded";
+      return Promise.resolve();
+    }
+    if (explanationState === "loading") return explanationLoadPromise;
+    if (!canLoadExplanations()) {
+      explanationState = "offline";
+      refreshExplanations();
+      return Promise.resolve();
+    }
+
+    explanationState = "loading";
+    explanationLoadPromise = new Promise(function (resolve) {
+      var script = document.createElement("script");
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        explanationState = "error";
+        script.remove();
+        refreshExplanations();
+        resolve();
+      }, 15000);
+      script.src = "data/explanations.js?v=" + encodeURIComponent(String(BANK.generatedAt || BANK.total || "1") + "-" + EXPLANATION_VERSION);
+      script.async = true;
+      script.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        explanationState = window.AI_EXPLANATIONS ? "loaded" : "error";
+        refreshExplanations();
+        resolve();
+      };
+      script.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        explanationState = "error";
+        script.remove();
+        refreshExplanations();
+        resolve();
+      };
+      document.head.appendChild(script);
+    });
+    return explanationLoadPromise;
+  }
+
   function explanationHtml(q, open) {
     var text = getExplanation(q);
     if (!text) {
-      text = "本题暂无详细解析。正确答案：" + CORE.correctText(q) + "。";
+      text = explanationStatusText() + "\n正确答案：" + CORE.correctText(q);
     }
     return '<details class="explain"' + (open ? " open" : "") + ">" +
       "<summary>AI 解析 <span class=\"ai-badge\">AI</span></summary>" +
@@ -1488,6 +1560,11 @@
   function renderSettings() {
     var today = state.stats;
     var explCount = ALL.filter(function (q) { return !!getExplanation(q); }).length;
+    var explDesc = "在线时加载";
+    if (explanationState === "loaded") explDesc = explCount + " / " + ALL.length + " 条";
+    else if (explanationState === "loading") explDesc = "正在加载…";
+    else if (explanationState === "offline") explDesc = "离线模式，不加载";
+    else if (explanationState === "error") explDesc = "加载失败，联网后重试";
     return '<div class="settings">' +
       '<div class="page-head"><div><h1>设置</h1><p>刷题 · ' + BANK.total + " 题</p></div>" +
       '<button class="btn btn-ghost" type="button" data-action="home">返回</button></div>' +
@@ -1504,7 +1581,7 @@
       '<section class="settings-card">' +
         '<div class="setting-row"><div class="setting-main"><div class="setting-title">今日</div><div class="setting-desc">' + today.answered + " 题 · 正确率 " + accuracyText(today.answered, today.correct) + "</div></div></div>" +
         '<div class="setting-row"><div class="setting-main"><div class="setting-title">题库</div><div class="setting-desc">' + BANK.total + " 题 · 生成于 " + esc(String(BANK.generatedAt || "").slice(0, 10)) + "</div></div></div>" +
-        '<div class="setting-row"><div class="setting-main"><div class="setting-title">AI 解析</div><div class="setting-desc">' + explCount + " / " + ALL.length + " 条</div></div></div>" +
+        '<div class="setting-row"><div class="setting-main"><div class="setting-title">AI 解析</div><div class="setting-desc">' + esc(explDesc) + "</div></div></div>" +
       "</section>" +
       '<section class="settings-card">' +
         '<div class="data-actions">' +
@@ -2026,6 +2103,14 @@
       toast("已安装到桌面");
       if (getRoute() === "home" || getRoute() === "settings") render();
     });
+    window.addEventListener("online", function () {
+      if (explanationState === "offline" || explanationState === "error") loadExplanations();
+    });
+    if (!window.AI_EXPLANATIONS) {
+      explanationState = canLoadExplanations() ? "idle" : "offline";
+    } else {
+      explanationState = "loaded";
+    }
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register("./sw.js").catch(function (error) {
         console.warn("Service worker registration failed", error);
@@ -2033,6 +2118,9 @@
     }
     if (!location.hash) history.replaceState(null, "", "#/home");
     render();
+    if (explanationState === "idle") {
+      setTimeout(loadExplanations, 30);
+    }
   }
 
   // 供测试脚本调用

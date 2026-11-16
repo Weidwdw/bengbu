@@ -19,7 +19,12 @@ for name in os.listdir(OUT_DIR):
         os.remove(os.path.join(OUT_DIR, name))
 
 type_names = {"single": "单选题", "multi": "多选题", "judge": "判断题", "fill": "填空题", "short": "大题"}
-questions = bank["questions"]
+bank_priority = {"jieye": 0, "zhengzhi": 1, "signal": 2}
+questions = sorted(
+    enumerate(bank["questions"]),
+    key=lambda pair: (bank_priority.get(pair[1].get("bankId"), 9), pair[0]),
+)
+questions = [q for _, q in questions]
 batches = []
 for start in range(0, len(questions), BATCH_SIZE):
     chunk = questions[start:start + BATCH_SIZE]

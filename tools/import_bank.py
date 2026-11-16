@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从 信号工.docx、结业考试.xlsx、政治理论题库.xlsx 生成刷题程序题库。
+"""从 信号工.docx、2024年铁路信号工新职题库、政治理论题库.xlsx 生成刷题程序题库。
 
 用法：
     python tools/import_bank.py
@@ -32,7 +32,7 @@ DEFAULT_BASE = os.path.dirname(ROOT)
 
 BANKS = [
     {"id": "signal", "name": "信号工", "priority": 0, "file": "信号工.docx", "kind": "docx"},
-    {"id": "jieye", "name": "结业考试", "priority": 1, "file": "结业考试.xlsx", "kind": "xlsx"},
+    {"id": "jieye", "name": "新职题库", "priority": 1, "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx", "kind": "xlsx"},
     {"id": "zhengzhi", "name": "政治理论", "priority": 2, "file": "2026年职工政治理论和思想教育题库.xlsx", "kind": "xlsx"},
 ]
 
@@ -205,56 +205,101 @@ def read_xlsx_rows(path):
         wb.close()
 
 
+def build_header_map(rows, header):
+    mapping = {}
+    for index, value in enumerate(rows[header]):
+        key = clean_display(value)
+        if key and key not in mapping:
+            mapping[key] = index
+    return mapping
+
+
 def parse_excel(path, filename, bank_id):
     sheet_name, rows = read_xlsx_rows(path)
     header = find_header(rows)
     if header is None:
         raise RuntimeError("找不到表头：%s" % filename)
+    hmap = build_header_map(rows, header)
+
+    def hcol(*names, default=None):
+        for name in names:
+            if name in hmap:
+                return hmap[name]
+        return default
+
+    number_col = hcol("序号", default=0)
+    type_col = hcol("试题类型", default=1)
+    stem_col = hcol("试题内容", default=2)
+    answer_col = hcol("标准答案", default=11)
+    ref_col = hcol("出处条文")
+    expl_col = hcol("试题解析")
+
+    option_cols = []
+    for key in "ABCDEFGH":
+        col = hcol("供选项" + key, "选项" + key)
+        if col is not None:
+            option_cols.append((key, col))
+
     questions = []
     skipped_types = Counter()
     for idx, row in enumerate(rows[header + 1:], start=header + 2):
         cells = [clean_cell(v) for v in row]
-        if len(cells) < 3 or not cells[0] or not cells[2]:
+
+        def cell_at(col):
+            return cells[col] if col is not None and 0 <= col < len(cells) else ""
+
+        number = cell_at(number_col)
+        stem = cell_at(stem_col)
+        if not number or not stem:
             continue
-        raw_type = cells[1]
+        raw_type = cell_at(type_col)
         qtype = EXCEL_TYPE_MAP.get(raw_type)
         if qtype is None:
             skipped_types[raw_type or "(空)"] += 1
             excluded.append({
-                "file": filename, "row": idx, "number": cells[0],
-                "type": raw_type, "stem": cells[2][:80],
+                "file": filename, "row": idx, "number": number,
+                "type": raw_type, "stem": stem[:80],
             })
             continue
 
-        stem = cells[2]
         if qtype == "short":
             stem = re.sub(r"^\s*\[(?:简答|综合)题\]\s*", "", stem)
 
         options = []
         if qtype in ("single", "multi"):
-            for key, col in zip("ABCD", range(3, 7)):
-                if col < len(cells) and cells[col]:
-                    options.append({"key": key, "text": cells[col]})
+            for key, col in option_cols:
+                text = cell_at(col)
+                if text:
+                    options.append({"key": key, "text": text})
             # 个别题目最后一个选项为空，去掉尾部空选项
             if qtype == "single" and len(options) < 2:
                 warnings.append("%s 第 %s 行选项不足，已跳过：%s" % (filename, idx, stem[:50]))
                 continue
 
+        standard = cell_at(answer_col)
         if qtype == "short":
-            # 大题的参考答案有时放在“供选项A/C”，有时放在“标准答案”，取最长的一段
-            candidates = [c for c in cells[3:] if c]
+            # 大题的参考答案以“标准答案”列优先；没有时取选项列最长的一段
+            candidates = [standard] + [o["text"] for o in options]
+            candidates = [c for c in candidates if c]
             answer = max(candidates, key=len) if candidates else ""
         else:
-            answer = cells[7] if len(cells) > 7 else ""
+            answer = standard
         answer = clean_cell(answer)
+
+        source_ref = clean_cell(cell_at(ref_col))
+        source_explanation = clean_cell(cell_at(expl_col))
 
         q = {
             "type": qtype,
             "stem": stem,
             "options": options,
             "answer": answer,
-            "source": {"file": filename, "sheet": sheet_name, "row": str(idx), "number": cells[0]},
+            "source": {"file": filename, "sheet": sheet_name, "row": str(idx), "number": number},
         }
+        if source_ref:
+            q["sourceRef"] = source_ref
+        if source_explanation:
+            q["sourceExplanation"] = source_explanation
 
         if qtype == "judge":
             ans = answer.upper()
@@ -364,6 +409,10 @@ def build_question(raw, bank):
         q["options"] = []
         q["answer"] = raw["answer"]
         q["images"] = []
+    if raw.get("sourceRef"):
+        q["sourceRef"] = raw["sourceRef"]
+    if raw.get("sourceExplanation"):
+        q["sourceExplanation"] = raw["sourceExplanation"]
     q["id"] = stable_id(qtype, q["stem"] if qtype != "fill" else raw["stem"])
     return q
 
@@ -491,11 +540,11 @@ XS_NS = {
 
 
 def extract_question_images(xlsx_path, q, image_dir):
-    """从结业 Excel 的 drawing 锚点提取大题配图。"""
+    """从新职题库 Excel 的 drawing 锚点提取大题配图。"""
     if q.get("type") != "short":
         return []
     source = q.get("source") or {}
-    if source.get("file") != "结业考试.xlsx":
+    if source.get("file") != "【】2024年铁路信号工新职题库（250915） -4.xlsx":
         return []
     try:
         row0 = int(source.get("row")) - 1
@@ -600,12 +649,18 @@ def main():
             n += 1
         used.add(q["id"])
 
-    # 提取结业 Excel 中综合题的配图
+    # 提取新职题库中综合题的配图
     image_dir = os.path.join(ROOT, "data", "images")
-    if os.path.isdir(image_dir):
-        shutil.rmtree(image_dir)
     os.makedirs(image_dir, exist_ok=True)
-    xlsx_path = os.path.join(args.base, "结业考试.xlsx")
+    if os.path.isdir(image_dir):
+        for name in os.listdir(image_dir):
+            path = os.path.join(image_dir, name)
+            if os.path.isfile(path):
+                try:
+                    os.remove(path)
+                except OSError:
+                    pass
+    xlsx_path = os.path.join(args.base, "【】2024年铁路信号工新职题库（250915） -4.xlsx")
     image_count = 0
     for q in kept:
         if q["type"] == "short":

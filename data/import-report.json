@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "generatedAt": "2026-11-10T23:10:26+08:00",
+  "generatedAt": "2026-11-16T12:10:31+08:00",
   "base": "C:\\Users\\23915\\OneDrive\\Desktop\\新建文件夹",
   "files": [
     "C:\\Users\\23915\\OneDrive\\Desktop\\新建文件夹\\信号工.docx",
-    "C:\\Users\\23915\\OneDrive\\Desktop\\新建文件夹\\结业考试.xlsx",
+    "C:\\Users\\23915\\OneDrive\\Desktop\\新建文件夹\\【】2024年铁路信号工新职题库（250915） -4.xlsx",
     "C:\\Users\\23915\\OneDrive\\Desktop\\新建文件夹\\2026年职工政治理论和思想教育题库.xlsx"
   ],
   "sourceStats": [
@@ -15,8 +15,8 @@
       "total": 1269
     },
     {
-      "bank": "结业考试",
-      "file": "结业考试.xlsx",
+      "bank": "新职题库",
+      "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
       "parsed": 461,
       "total": 461
     },
@@ -39,7 +39,7 @@
       "single": 847,
       "judge": 416
     },
-    "结业考试": {
+    "新职题库": {
       "single": 121,
       "judge": 143,
       "fill": 123,
@@ -113,7 +113,7 @@
       "type": "single",
       "stem": "ZPW-2000A型无绝缘移频自动闭塞在收到11.4HZ电码后，控制信号机点（）灯。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -121,7 +121,7 @@
       "type": "single",
       "stem": "在计算机的缩写词中，ROM是指（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -129,7 +129,7 @@
       "type": "single",
       "stem": "停电作业时，应指派专人断电，并在电源开关处悬挂（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -137,7 +137,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘轨道电路防护盒边缘距钢轨内侧不得小于（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -145,7 +145,7 @@
       "type": "single",
       "stem": "把两个5Ω的电阻串联与10Ω的电阻并联则总电阻为（）Ω。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -153,7 +153,7 @@
       "type": "single",
       "stem": "晶体三极管按构造分有（）两种类型。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -161,7 +161,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘轨道电路分路状态在最不利条件下,在2600Hz轨道电路区段任意一处用0.15Ω标准分路线分路,短路电流不小于（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -169,7 +169,7 @@
       "type": "single",
       "stem": "交流电通过整流电路后，所得到的输出电压为（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -177,7 +177,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘轨道电路分路状态在最不利条件下，主轨道任意一点采用0.15Ω标准分路线分路时,“轨出1”分路电压应不大于（）,轨道继电器可靠落下，在调谐区内分路时轨道电路存在死区段。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -185,7 +185,7 @@
       "type": "single",
       "stem": "串联谐振又叫（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -193,7 +193,7 @@
       "type": "single",
       "stem": "对于全波整流电路，整流系数为（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -201,7 +201,7 @@
       "type": "single",
       "stem": "ZPW-2000A型轨道电路的发送器低频频偏为（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -209,7 +209,7 @@
       "type": "single",
       "stem": "电阻并联可以（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -217,7 +217,7 @@
       "type": "single",
       "stem": "在单相桥式整流电路中，若电源变压器二次电压为100V，则负载电压为（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -225,7 +225,7 @@
       "type": "single",
       "stem": "钢轨引接线塞钉孔距钢轨连接夹板边缘应为()左右。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -233,7 +233,7 @@
       "type": "single",
       "stem": "两个以上的(不包括两个)同类型网络互连时，则选用（）进行网络互联。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -241,7 +241,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘移频自动闭塞系统补偿电容采用（）进行现场设置。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -249,7 +249,7 @@
       "type": "single",
       "stem": "下列设备中（）不需要UPS供电。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -257,7 +257,7 @@
       "type": "single",
       "stem": "在局域网中各个节点计算机之间的通信线路是通过（）接入计算机的。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -265,7 +265,7 @@
       "type": "single",
       "stem": "发现病毒后，比较彻底的清除方式是（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -273,7 +273,7 @@
       "type": "single",
       "stem": "操作系统的主要功能是（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -281,7 +281,7 @@
       "type": "single",
       "stem": "能够使轨道继电器释放的（）值称为该轨道电路的分路灵敏度。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -289,7 +289,7 @@
       "type": "single",
       "stem": "局域网的网络硬件主要包括网络服务器、工作站、（）、通信介质。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -297,7 +297,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘移频自动闭塞系统发送器共采用（）CPU同时工作。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -305,7 +305,7 @@
       "type": "single",
       "stem": "电源屏继电器电源应为直流24V，当回路负载在70%-80%范围内变化时，输出应稳定在（）范围。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -313,7 +313,7 @@
       "type": "single",
       "stem": "（）不是串联谐振电路的特征。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -321,7 +321,7 @@
       "type": "single",
       "stem": "ZPW-2000A型轨道电路电缆芯线全程对地绝缘大于（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -329,7 +329,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘轨道电路应能实现全程断轨检查，主轨道断轨时,“轨出1”电压不大于（）,轨道继电器可靠落下。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -337,7 +337,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘轨道电路应能实现全程断轨检查，小轨道断轨时,“轨出2”电压不大于（）,轨道继电器可靠落下。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -345,7 +345,7 @@
       "type": "single",
       "stem": "区间信号电源屏，区间轨道、站内电码化输出电压为直流（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -353,7 +353,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘轨道电路小轨道信息通过（）区段接收器处理，通过小轨道条件（XG、XGH）送回本区段接收器，作为小轨道检查条件（XGJ、XGJH）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -361,7 +361,7 @@
       "type": "single",
       "stem": "（）不是并联谐振电路的特征。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"A\""
     },
@@ -369,7 +369,7 @@
       "type": "single",
       "stem": "如果把电解电容器的极性接反，则会使（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"D\"",
       "droppedAnswer": "\"D\""
     },
@@ -377,7 +377,7 @@
       "type": "single",
       "stem": "线圈中的感应电动势大小与线圈中（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -385,7 +385,7 @@
       "type": "single",
       "stem": "电阻串联可以（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -393,7 +393,7 @@
       "type": "single",
       "stem": "ZPW-2000A型无绝缘移频自动闭塞系统，一般条件下，按（）道碴电阻设计，实现轨道电路与SPT传输电缆的匹配连接。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -401,7 +401,7 @@
       "type": "single",
       "stem": "当输入电源屏的交流电源在＋15％～－20％范围变化时，经稳压(调压)后的电源允许波动范围应不大于（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -409,7 +409,7 @@
       "type": "single",
       "stem": "ZPW-2000A型无绝缘移频自动闭塞系统,故障转换时间（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"C\"",
       "droppedAnswer": "\"C\""
     },
@@ -417,7 +417,7 @@
       "type": "single",
       "stem": "ZPW-2000A无绝缘轨道电路分路状态在最不利条件下,在2000Hz轨道电路区段任意一处用0.15Ω标准分路线分路,短路电流不小于（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -425,7 +425,7 @@
       "type": "single",
       "stem": "在轨道电路限流电阻作用之一是：当轨道电路送电端轨面()时保护送电电源不会被烧坏。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -433,7 +433,7 @@
       "type": "single",
       "stem": "ZPW-2000A在无绝缘轨道区段，在每一个轨道区段设置一个起到平衡牵引电流的（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"B\"",
       "droppedAnswer": "\"B\""
     },
@@ -441,7 +441,7 @@
       "type": "single",
       "stem": "计算机中信息存储的最小单位是（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -449,7 +449,7 @@
       "type": "single",
       "stem": "对于半波整流电路，整流系数为（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     },
@@ -457,7 +457,7 @@
       "type": "single",
       "stem": "并联谐振又叫（）。",
       "keptFrom": "信号工",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "keptAnswer": "\"A\"",
       "droppedAnswer": "\"A\""
     }
@@ -468,7 +468,7 @@
       "stem": "（）不是并联谐振电路的特征。",
       "keptFrom": "信号工",
       "keptAnswer": "\"B\"",
-      "droppedFrom": "结业考试",
+      "droppedFrom": "新职题库",
       "droppedAnswer": "\"A\""
     }
   ],

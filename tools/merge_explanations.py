@@ -127,33 +127,32 @@ def fallback(q):
         else:
             compare = "其余选项 %s 与题干的主体、条件或问法不对应，逐项排除。" % others
         negative_text = "本题是否定问法，注意不要把正确说法选进去。" if negative else "作答时先看清题干问的是“是什么”还是“不是什么”。"
-        return ("考点：%s。解析：题干问“%s”。标准答案为 %s（%s）。%s%s"
-                "易错点：不要只凭选项眼熟就选，要回到题干的主体和限定条件。%s") % (
+        return ("考点：%s。解析：题干问“%s”。标准答案为 %s（%s）。%s%s%s") % (
                     topic or bank_type, short, q["answer"], right, compare, negative_text, note_text)
 
     if q["type"] == "multi":
         rights = "；".join(k + ". " + option_text(q, k) for k in q["answer"])
         others = option_list(q, None)
         return ("考点：%s。解析：题干问“%s”。符合题意的选项是 %s（%s）。多选要按题干条件逐项核对，"
-                "既不能漏选，也不能把与题干无关的选项选进来。其余选项 %s 中，有的表述本身可能正确，但不符合本题限定范围。"
-                "易错点：多选必须选全、选准。%s") % (topic or bank_type, short, q["answer"], rights, others, note_text)
+                "既不能漏选，也不能把与题干无关的选项选进来。其余选项 %s 中，有的表述本身可能正确，但不符合本题限定范围。%s") % (
+                    topic or bank_type, short, q["answer"], rights, others, note_text)
 
     if q["type"] == "judge":
         right = "正确" if q["answer"] == "Y" else "错误"
         return ("考点：%s。解析：题干表述为“%s”。按题库标准，该说法%s。判断时重点看题干中的主体、适用条件和“必须、不得、应”等限定词，"
-                "核对这些条件与规范表述是否一致。易错点：不要凭印象判断，表述绝对化或条件缺失时通常应判为错误。%s") % (
+                "核对这些条件与规范表述是否一致。%s") % (
                     topic or bank_type, short, right, note_text)
 
     if q["type"] == "short":
         answer = q.get("answer", "")
         return ("考点：%s。解析：本题为大题，参考答案为：%s。作答时先自己写出要点，再对照参考答案逐条自评；"
-                "答案中括号内的分值提示了评分权重，覆盖主要要点即可。易错点：不要只写结论，要写清设备、条件、判据和处理步骤。%s") % (
+                "答案中括号内的分值提示了评分权重，覆盖主要要点即可。%s") % (
                     topic or bank_type, answer, note_text)
 
     parts = q.get("answerParts", [])
     blank_text = "；".join("第 %d 空填“%s”" % (i + 1, p) for i, p in enumerate(parts))
     return ("考点：%s。解析：题干“%s”中，%s。填空要紧扣题干语境，按空位顺序填写；多空题注意前后文的对应关系，"
-            "数字、单位、专有名词不要写错。易错点：填完后把整句话读一遍，检查语意和单位是否完整。%s") % (
+            "数字、单位、专有名词不要写错。%s") % (
                 topic or bank_type, short, blank_text, note_text)
 
 

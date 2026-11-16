@@ -50,6 +50,8 @@ async function main() {
   console.log("standalone meta:", await ev("document.querySelector('meta[name=apple-mobile-web-app-capable]')?.content || 'none'"));
   console.log("install button:", await ev("!!document.querySelector('[data-action=install-app]')"));
   console.log("install info:", await ev("JSON.stringify(window.__quiz.installInfo())"));
+  await sleep(800);
+  console.log("explanations online:", await ev("!!window.AI_EXPLANATIONS"));
   await ev("window.__quiz.installHelp()"); await sleep(250);
   console.log("ios help:", await ev("JSON.stringify({sheet:!!document.querySelector('.install-sheet'),text:document.querySelector('.install-sheet')?.innerText.split('\\n').slice(0,4).join(' | ')})"));
   await shot("install-ios.png");
@@ -64,7 +66,9 @@ async function main() {
   await send("Page.reload", { ignoreCache: false });
   await reloaded;
   await sleep(1200);
-  console.log("offline:", await ev("JSON.stringify({online:navigator.onLine,h1:document.querySelector('h1')?.textContent||'',total:window.QUIZ_BANK?.total||0})"));
+  console.log("offline:", await ev("JSON.stringify({online:navigator.onLine,h1:document.querySelector('h1')?.textContent||'',total:window.QUIZ_BANK?.total||0,explanations:!!window.AI_EXPLANATIONS})"));
+  await ev("window.__quiz.navigate('settings')"); await sleep(250);
+  console.log("offline settings:", await ev("document.body.innerText.includes('离线模式，不加载')"));
   await shot("offline-home.png");
 
   await send("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
