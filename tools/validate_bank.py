@@ -36,7 +36,7 @@ def main():
         if q["id"] in ids:
             problems.append("重复 ID：%s" % q["id"])
         ids.add(q["id"])
-        key = (q["type"], norm(q["stem"]))
+        key = (q["bankId"], q["type"], norm(q["stem"]))
         if key in keys:
             problems.append("重复题干：%s" % q["stem"][:50])
         keys.add(key)

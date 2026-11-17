@@ -12,7 +12,7 @@
   });
   var explanationState = "idle";
   var explanationLoadPromise = null;
-  var EXPLANATION_VERSION = "2026-11-16-2";
+  var EXPLANATION_VERSION = "2026-11-17-1";
 
   var STORAGE_KEY = "quiz.app.v2";
   var THEME_ORDER = ["light", "dark", "eye"];

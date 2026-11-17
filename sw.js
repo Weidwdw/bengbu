@@ -1,5 +1,5 @@
 /* 刷题 PWA 离线缓存。更新程序时请同步修改 CACHE_NAME。 */
-const CACHE_NAME = "quiz-pwa-v6";
+const CACHE_NAME = "quiz-pwa-v7";
 
 const APP_SHELL = [
   "./",

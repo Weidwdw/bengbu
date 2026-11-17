@@ -175,6 +175,18 @@ def contradiction(q, text):
     return False
 
 
+def duplicate_conflict_explanation(q):
+    right = option_text(q, q["answer"])
+    return (
+        "【考点】并联谐振电路的特征及题库标答差异。\n"
+        "【解析】本题新职题库标答为 %s（%s）。并联谐振时电感电流与电容电流大小相等、相位相反，"
+        "电阻电压等于端电压是并联电路的一般规律；C、D 两项是谐振时的典型特征。该题在信号工题库中"
+        "标为另一选项，两库存在答案冲突，学习时建议以现行教材和本单位标准答案为准。\n"
+        "【依据】《铁路信号工职业技能培训教材》关于并联谐振电路特征的内容；新职题库与信号工题库"
+        "对该题标答不一致，已保留为新职题库版本并在此标注。"
+    ) % (q["answer"], right)
+
+
 def main():
     bank = load_questions()
     questions = bank["questions"]
@@ -182,6 +194,18 @@ def main():
     existing = load_existing()
     existing.update(merged)
     merged = existing
+    duplicate_count = 0
+    for q in questions:
+        if not q.get("duplicateOf") or merged.get(q["id"]):
+            continue
+        if q.get("answerConflict"):
+            merged[q["id"]] = duplicate_conflict_explanation(q)
+        else:
+            source = merged.get(q["duplicateOf"])
+            if source:
+                merged[q["id"]] = source
+        if merged.get(q["id"]):
+            duplicate_count += 1
     generated = {}
     stats = {"kept": 0, "fallback": 0, "conflict": 0}
     conflicts = []
@@ -218,6 +242,7 @@ def main():
     print("  AI 生成保留：%d" % stats["kept"])
     print("  模板补齐：%d" % stats["fallback"])
     print("  答案冲突已替换：%d" % stats["conflict"])
+    print("  跨库重复沿用解析：%d" % duplicate_count)
     for c in conflicts[:10]:
         print("    ! %s | %s" % (c["stem"], c["text"]))
     print("  平均长度：%d 字；最短 %d；最长 %d" % (sum(lengths) // len(lengths), min(lengths), max(lengths)))

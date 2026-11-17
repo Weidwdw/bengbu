@@ -40,9 +40,10 @@ async function main() {
   await loaded;
   await sleep(1500);
   console.log("sw:", await ev("navigator.serviceWorker.controller ? 'controlled' : 'not-controlled'"));
-  console.log("cache entries:", await ev("(async()=>{const c=await caches.open('quiz-pwa-v6');const keys=await c.keys();return keys.length})()"));
+  console.log("cache entries:", await ev("(async()=>{const c=await caches.open('quiz-pwa-v7');const keys=await c.keys();return keys.length})()"));
   // 删除解析缓存，模拟解析需要走弱网
-  await ev("(async()=>{const c=await caches.open('quiz-pwa-v6');const keys=await c.keys();let n=0;for(const k of keys){if(k.url.includes('explanations')){await c.delete(k);n++;}}return n})()");
+  await ev("(async()=>{const c=await caches.open('quiz-pwa-v7');const keys=await c.keys();let n=0;for(const k of keys){if(k.url.includes('explanations')){await c.delete(k);n++;}}return n})()");
+  await send("Network.setCacheDisabled", { cacheDisabled: true });
   await send("Network.emulateNetworkConditions", { offline: false, latency: 2500, downloadThroughput: 50000, uploadThroughput: 20000 });
   const t0 = Date.now();
   await send("Page.reload", { ignoreCache: false });

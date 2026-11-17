@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """从 信号工.docx、2024年铁路信号工新职题库、政治理论题库.xlsx 生成刷题程序题库。
 
@@ -434,7 +434,7 @@ def dedupe_and_finalize(questions):
     answer_conflicts = []
 
     for q in questions:
-        key = (q["type"], normalize_key(q["stem"] if q["type"] != "fill" else q["stem"]))
+        key = (q["bankId"], q["type"], normalize_key(q["stem"] if q["type"] != "fill" else q["stem"]))
         if key not in index:
             q["sources"] = [q["source"]]
             index[key] = q
@@ -473,7 +473,7 @@ def validate(questions):
         if qid in seen_ids:
             problems.append("重复 ID：%s" % qid)
         seen_ids.add(qid)
-        key = (q["type"], normalize_key(q["stem"]))
+        key = (q["bankId"], q["type"], normalize_key(q["stem"]))
         if key in seen_keys:
             problems.append("重复题干：%s" % q["stem"][:60])
         seen_keys.add(key)
@@ -639,6 +639,42 @@ def main():
 
     kept, duplicate_groups, answer_conflicts = dedupe_and_finalize(questions)
 
+    # 新职题库与信号工题库重复的题不再丢弃：在新职题库里保留一份，
+    # 用独立 ID 并记录 duplicateOf，解析可沿用信号工同题解析。
+    signal_by_key = {}
+    for q in kept:
+        if q["bankId"] == "signal":
+            signal_by_key[(q["type"], normalize_key(q["stem"]))] = q
+    cross_duplicates = []
+    cross_answer_conflicts = []
+    for q in kept:
+        if q["bankId"] != "jieye":
+            continue
+        same = signal_by_key.get((q["type"], normalize_key(q["stem"])))
+        if not same:
+            continue
+        q["duplicateOf"] = same["id"]
+        q["id"] = stable_id("dup-" + q["type"], q["stem"])
+        cross_duplicates.append({
+            "type": q["type"],
+            "stem": q["stem"],
+            "keptFrom": same["bank"],
+            "keptId": same["id"],
+            "addedTo": q["bank"],
+            "addedId": q["id"],
+            "answer": answer_signature(q),
+        })
+        if answer_signature(same) != answer_signature(q):
+            q["answerConflict"] = True
+            cross_answer_conflicts.append({
+                "type": q["type"],
+                "stem": q["stem"],
+                "keptFrom": same["bank"],
+                "keptAnswer": answer_signature(same),
+                "addedTo": q["bank"],
+                "addedAnswer": answer_signature(q),
+            })
+
     # 保底：同一题干在不同题型下不去重，但同一 ID 冲突时追加后缀
     used = set()
     for q in kept:
@@ -691,6 +727,9 @@ def main():
         "typeCounts": {TYPE_NAMES[k]: by_type.get(k, 0) for k in TYPE_NAMES},
         "duplicateGroups": duplicate_groups,
         "answerConflicts": answer_conflicts,
+        "retainedCrossBankDuplicates": len(cross_duplicates),
+        "crossDuplicateGroups": cross_duplicates,
+        "crossAnswerConflicts": cross_answer_conflicts,
         "warnings": warnings,
         "validationProblems": problems,
     }
@@ -703,8 +742,9 @@ def main():
     print("题型：")
     for name, n in report["typeCounts"].items():
         print("  %s：%d" % (name, n))
-    print("原始 %d，去重 %d，大题配图 %d 张" % (report["totalRaw"], len(duplicate_groups), image_count))
-    print("答案冲突：%d" % len(answer_conflicts))
+    print("原始 %d，同库去重 %d，保留跨库重复 %d，大题配图 %d 张" % (
+        report["totalRaw"], len(duplicate_groups), len(cross_duplicates), image_count))
+    print("答案冲突：%d" % (len(answer_conflicts) + len(cross_answer_conflicts)))
     for c in answer_conflicts:
         print("  ! %s | 保留 %s=%s / 丢弃 %s=%s" % (
             c["stem"][:50], c["keptFrom"], c["keptAnswer"], c["droppedFrom"], c["droppedAnswer"]))

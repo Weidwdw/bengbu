@@ -1,8 +1,8 @@
 {
  "version": 2,
- "generatedAt": "2026-11-16T12:10:31+08:00",
+ "generatedAt": "2026-11-17T17:42:51+08:00",
  "title": "铁路信号 · 政治理论刷题",
- "total": 1745,
+ "total": 1789,
  "banks": [
   {
    "id": "signal",
@@ -12,7 +12,7 @@
   {
    "id": "jieye",
    "name": "新职题库",
-   "count": 417
+   "count": 461
   },
   {
    "id": "zhengzhi",
@@ -33,7 +33,7 @@
    "judge": 416
   },
   "新职题库": {
-   "single": 121,
+   "single": 165,
    "judge": 143,
    "fill": 123,
    "short": 30
@@ -1204,12 +1204,6 @@
      "sheet": "",
      "row": "29",
      "number": "29"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "96",
-     "number": "98"
     }
    ]
   },
@@ -1330,12 +1324,6 @@
      "sheet": "",
      "row": "32",
      "number": "32"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "81",
-     "number": "81"
     }
    ]
   },
@@ -1576,12 +1564,6 @@
      "sheet": "",
      "row": "38",
      "number": "38"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "2",
-     "number": "1"
     }
    ]
   },
@@ -2062,12 +2044,6 @@
      "sheet": "",
      "row": "50",
      "number": "50"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "35",
-     "number": "34"
     }
    ]
   },
@@ -2708,12 +2684,6 @@
      "sheet": "",
      "row": "66",
      "number": "66"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "10",
-     "number": "9"
     }
    ]
   },
@@ -3034,12 +3004,6 @@
      "sheet": "",
      "row": "74",
      "number": "74"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "166",
-     "number": "169"
     }
    ]
   },
@@ -5520,12 +5484,6 @@
      "sheet": "",
      "row": "136",
      "number": "136"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "42",
-     "number": "41"
     }
    ]
   },
@@ -6972,12 +6930,6 @@
      "sheet": "",
      "row": "172",
      "number": "172"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "136",
-     "number": "139"
     }
    ]
   },
@@ -8178,12 +8130,6 @@
      "sheet": "",
      "row": "202",
      "number": "202"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "11",
-     "number": "10"
     }
    ]
   },
@@ -8424,12 +8370,6 @@
      "sheet": "",
      "row": "208",
      "number": "208"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "152",
-     "number": "155"
     }
    ]
   },
@@ -9470,12 +9410,6 @@
      "sheet": "",
      "row": "234",
      "number": "234"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "98",
-     "number": "100"
     }
    ]
   },
@@ -9836,12 +9770,6 @@
      "sheet": "",
      "row": "243",
      "number": "243"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "101",
-     "number": "103"
     }
    ]
   },
@@ -10042,12 +9970,6 @@
      "sheet": "",
      "row": "248",
      "number": "248"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "138",
-     "number": "141"
     }
    ]
   },
@@ -10568,12 +10490,6 @@
      "sheet": "",
      "row": "261",
      "number": "261"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "21",
-     "number": "20"
     }
    ]
   },
@@ -12974,12 +12890,6 @@
      "sheet": "",
      "row": "321",
      "number": "321"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "30",
-     "number": "29"
     }
    ]
   },
@@ -13020,12 +12930,6 @@
      "sheet": "",
      "row": "322",
      "number": "322"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "104",
-     "number": "106"
     }
    ]
   },
@@ -13466,12 +13370,6 @@
      "sheet": "",
      "row": "333",
      "number": "333"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "149",
-     "number": "152"
     }
    ]
   },
@@ -13792,12 +13690,6 @@
      "sheet": "",
      "row": "341",
      "number": "341"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "39",
-     "number": "38"
     }
    ]
   },
@@ -15044,12 +14936,6 @@
      "sheet": "",
      "row": "372",
      "number": "372"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "145",
-     "number": "148"
     }
    ]
   },
@@ -16890,12 +16776,6 @@
      "sheet": "",
      "row": "419",
      "number": "419"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "14",
-     "number": "13"
     }
    ]
   },
@@ -18262,12 +18142,6 @@
      "sheet": "",
      "row": "453",
      "number": "453"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "159",
-     "number": "162"
     }
    ]
   },
@@ -18388,12 +18262,6 @@
      "sheet": "",
      "row": "456",
      "number": "456"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "69",
-     "number": "69"
     }
    ]
   },
@@ -18594,12 +18462,6 @@
      "sheet": "",
      "row": "461",
      "number": "461"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "45",
-     "number": "44"
     }
    ]
   },
@@ -19640,15 +19502,8 @@
      "sheet": "",
      "row": "487",
      "number": "487"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "108",
-     "number": "110"
     }
-   ],
-   "answerConflict": true
+   ]
   },
   {
    "id": "029f866fe5eb",
@@ -19967,12 +19822,6 @@
      "sheet": "",
      "row": "496",
      "number": "496"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "37",
-     "number": "36"
     }
    ]
   },
@@ -20973,12 +20822,6 @@
      "sheet": "",
      "row": "521",
      "number": "521"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "24",
-     "number": "23"
     }
    ]
   },
@@ -24111,12 +23954,6 @@
      "sheet": "",
      "row": "600",
      "number": "600"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "78",
-     "number": "78"
     }
    ]
   },
@@ -24717,12 +24554,6 @@
      "sheet": "",
      "row": "615",
      "number": "615"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "155",
-     "number": "158"
     }
    ]
   },
@@ -25683,12 +25514,6 @@
      "sheet": "",
      "row": "639",
      "number": "639"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "62",
-     "number": "62"
     }
    ]
   },
@@ -26609,12 +26434,6 @@
      "sheet": "",
      "row": "662",
      "number": "662"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "15",
-     "number": "14"
     }
    ]
   },
@@ -27095,12 +26914,6 @@
      "sheet": "",
      "row": "674",
      "number": "674"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "130",
-     "number": "133"
     }
    ]
   },
@@ -27741,12 +27554,6 @@
      "sheet": "",
      "row": "691",
      "number": "691"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "95",
-     "number": "96"
     }
    ]
   },
@@ -28227,12 +28034,6 @@
      "sheet": "",
      "row": "703",
      "number": "703"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "9",
-     "number": "8"
     }
    ]
   },
@@ -28713,12 +28514,6 @@
      "sheet": "",
      "row": "715",
      "number": "715"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "55",
-     "number": "55"
     }
    ]
   },
@@ -29199,12 +28994,6 @@
      "sheet": "",
      "row": "727",
      "number": "727"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "147",
-     "number": "150"
     }
    ]
   },
@@ -29885,12 +29674,6 @@
      "sheet": "",
      "row": "744",
      "number": "744"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "123",
-     "number": "126"
     }
    ]
   },
@@ -29931,12 +29714,6 @@
      "sheet": "",
      "row": "745",
      "number": "745"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "65",
-     "number": "65"
     }
    ]
   },
@@ -30177,12 +29954,6 @@
      "sheet": "",
      "row": "751",
      "number": "751"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "23",
-     "number": "22"
     }
    ]
   },
@@ -30383,12 +30154,6 @@
      "sheet": "",
      "row": "756",
      "number": "756"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "52",
-     "number": "52"
     }
    ]
   },
@@ -30829,12 +30594,6 @@
      "sheet": "",
      "row": "767",
      "number": "767"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "70",
-     "number": "70"
     }
    ]
   },
@@ -30915,12 +30674,6 @@
      "sheet": "",
      "row": "769",
      "number": "769"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "83",
-     "number": "83"
     }
    ]
   },
@@ -32881,12 +32634,6 @@
      "sheet": "",
      "row": "818",
      "number": "818"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "28",
-     "number": "27"
     }
    ]
   },
@@ -32967,12 +32714,6 @@
      "sheet": "",
      "row": "820",
      "number": "820"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "36",
-     "number": "35"
     }
    ]
   },
@@ -33373,12 +33114,6 @@
      "sheet": "",
      "row": "830",
      "number": "830"
-    },
-    {
-     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
-     "sheet": "Sheet1",
-     "row": "120",
-     "number": "123"
     }
    ]
   },
@@ -43797,6 +43532,47 @@
    ]
   },
   {
+   "id": "55473b1f483b",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A型无绝缘移频自动闭塞在收到11.4HZ电码后，控制信号机点（）灯。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "2",
+    "number": "1"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "HU"
+    },
+    {
+     "key": "B",
+     "text": "H"
+    },
+    {
+     "key": "C",
+     "text": "U"
+    },
+    {
+     "key": "D",
+     "text": "L"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "2",
+     "number": "1"
+    }
+   ],
+   "duplicateOf": "6722c470c052"
+  },
+  {
    "id": "e0ace946af92",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -44037,6 +43813,129 @@
    ]
   },
   {
+   "id": "aed27fc7ccc6",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "在计算机的缩写词中，ROM是指（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "9",
+    "number": "8"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "只读存储器"
+    },
+    {
+     "key": "B",
+     "text": "随机存储器"
+    },
+    {
+     "key": "C",
+     "text": "硬盘"
+    },
+    {
+     "key": "D",
+     "text": "光盘"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "9",
+     "number": "8"
+    }
+   ],
+   "duplicateOf": "7fef94c08482"
+  },
+  {
+   "id": "ddf5e4b1a411",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "停电作业时，应指派专人断电，并在电源开关处悬挂（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "10",
+    "number": "9"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "警示牌"
+    },
+    {
+     "key": "B",
+     "text": "禁动牌"
+    },
+    {
+     "key": "C",
+     "text": "提示"
+    },
+    {
+     "key": "D",
+     "text": "红布条警示"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "10",
+     "number": "9"
+    }
+   ],
+   "duplicateOf": "12eb515698e6"
+  },
+  {
+   "id": "a314ee5e1ca2",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘轨道电路防护盒边缘距钢轨内侧不得小于（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "11",
+    "number": "10"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "1300mm"
+    },
+    {
+     "key": "B",
+     "text": "1400mm"
+    },
+    {
+     "key": "C",
+     "text": "1500mm"
+    },
+    {
+     "key": "D",
+     "text": "1600mm"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "11",
+     "number": "10"
+    }
+   ],
+   "duplicateOf": "580de0558034"
+  },
+  {
    "id": "220101ddd7d7",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -44115,6 +44014,88 @@
      "number": "12"
     }
    ]
+  },
+  {
+   "id": "a4a0ed0c65fa",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "把两个5Ω的电阻串联与10Ω的电阻并联则总电阻为（）Ω。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "14",
+    "number": "13"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "30"
+    },
+    {
+     "key": "B",
+     "text": "20"
+    },
+    {
+     "key": "C",
+     "text": "10"
+    },
+    {
+     "key": "D",
+     "text": "5"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "14",
+     "number": "13"
+    }
+   ],
+   "duplicateOf": "feece62176a1"
+  },
+  {
+   "id": "71e8b9d2a2f4",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "晶体三极管按构造分有（）两种类型。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "15",
+    "number": "14"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "PPN和NPN"
+    },
+    {
+     "key": "B",
+     "text": "PPN和PNN"
+    },
+    {
+     "key": "C",
+     "text": "PNP和NPN"
+    },
+    {
+     "key": "D",
+     "text": "PNP和PNN"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "15",
+     "number": "14"
+    }
+   ],
+   "duplicateOf": "368381d95501"
   },
   {
    "id": "8ddfaa006a72",
@@ -44317,6 +44298,47 @@
    ]
   },
   {
+   "id": "b70540332e04",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘轨道电路分路状态在最不利条件下,在2600Hz轨道电路区段任意一处用0.15Ω标准分路线分路,短路电流不小于（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "21",
+    "number": "20"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "450mA"
+    },
+    {
+     "key": "B",
+     "text": "550mA"
+    },
+    {
+     "key": "C",
+     "text": "650mA"
+    },
+    {
+     "key": "D",
+     "text": "700mA"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "21",
+     "number": "20"
+    }
+   ],
+   "duplicateOf": "a3624bcd9f7b"
+  },
+  {
    "id": "3bc930a2e40c",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -44355,6 +44377,88 @@
      "number": "21"
     }
    ]
+  },
+  {
+   "id": "1fcc6c1441ec",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "交流电通过整流电路后，所得到的输出电压为（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "23",
+    "number": "22"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "交流电压"
+    },
+    {
+     "key": "B",
+     "text": "稳定的直流电压"
+    },
+    {
+     "key": "C",
+     "text": "脉动直流电压"
+    },
+    {
+     "key": "D",
+     "text": "平滑直流电"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "23",
+     "number": "22"
+    }
+   ],
+   "duplicateOf": "62db9e456585"
+  },
+  {
+   "id": "f62ed86d610f",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘轨道电路分路状态在最不利条件下，主轨道任意一点采用0.15Ω标准分路线分路时,“轨出1”分路电压应不大于（）,轨道继电器可靠落下，在调谐区内分路时轨道电路存在死区段。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "24",
+    "number": "23"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "110mV"
+    },
+    {
+     "key": "B",
+     "text": "120mV"
+    },
+    {
+     "key": "C",
+     "text": "130mV"
+    },
+    {
+     "key": "D",
+     "text": "140mV"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "24",
+     "number": "23"
+    }
+   ],
+   "duplicateOf": "9afcf2a96887"
   },
   {
    "id": "0e22fd9d2892",
@@ -44477,6 +44581,47 @@
    ]
   },
   {
+   "id": "959767d1f02a",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "串联谐振又叫（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "28",
+    "number": "27"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "电流谐振"
+    },
+    {
+     "key": "B",
+     "text": "电压谐振"
+    },
+    {
+     "key": "C",
+     "text": "电感谐振"
+    },
+    {
+     "key": "D",
+     "text": "电容谐振"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "28",
+     "number": "27"
+    }
+   ],
+   "duplicateOf": "9e8ae2f1ef86"
+  },
+  {
    "id": "35748e9f2587",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -44515,6 +44660,47 @@
      "number": "28"
     }
    ]
+  },
+  {
+   "id": "b8a61223f526",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "对于全波整流电路，整流系数为（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "30",
+    "number": "29"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "0.45"
+    },
+    {
+     "key": "B",
+     "text": "0.65"
+    },
+    {
+     "key": "C",
+     "text": "0.75"
+    },
+    {
+     "key": "D",
+     "text": "0.9"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "30",
+     "number": "29"
+    }
+   ],
+   "duplicateOf": "c819a2f532b7"
   },
   {
    "id": "0a250e5e2b6b",
@@ -44677,6 +44863,129 @@
    ]
   },
   {
+   "id": "e78271c3249b",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A型轨道电路的发送器低频频偏为（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "35",
+    "number": "34"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "±7HZ"
+    },
+    {
+     "key": "B",
+     "text": "±9HZ"
+    },
+    {
+     "key": "C",
+     "text": "±11HZ"
+    },
+    {
+     "key": "D",
+     "text": "±13HZ"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "35",
+     "number": "34"
+    }
+   ],
+   "duplicateOf": "008b11eab5c4"
+  },
+  {
+   "id": "7fa499246601",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "电阻并联可以（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "36",
+    "number": "35"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "分压"
+    },
+    {
+     "key": "B",
+     "text": "分流"
+    },
+    {
+     "key": "C",
+     "text": "阻抗"
+    },
+    {
+     "key": "D",
+     "text": "容抗"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "36",
+     "number": "35"
+    }
+   ],
+   "duplicateOf": "fba6d522c6bd"
+  },
+  {
+   "id": "482745caa4d3",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "在单相桥式整流电路中，若电源变压器二次电压为100V，则负载电压为（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "37",
+    "number": "36"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "45V"
+    },
+    {
+     "key": "B",
+     "text": "50V"
+    },
+    {
+     "key": "C",
+     "text": "90V"
+    },
+    {
+     "key": "D",
+     "text": "100V"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "37",
+     "number": "36"
+    }
+   ],
+   "duplicateOf": "0e9e61051d1b"
+  },
+  {
    "id": "f85db3bfc625",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -44715,6 +45024,47 @@
      "number": "37"
     }
    ]
+  },
+  {
+   "id": "d1eb73d8edb1",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "钢轨引接线塞钉孔距钢轨连接夹板边缘应为()左右。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "39",
+    "number": "38"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "50mm"
+    },
+    {
+     "key": "B",
+     "text": "100mm"
+    },
+    {
+     "key": "C",
+     "text": "150mm"
+    },
+    {
+     "key": "D",
+     "text": "200mm"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "39",
+     "number": "38"
+    }
+   ],
+   "duplicateOf": "0d4534db11ab"
   },
   {
    "id": "43cc1ac9d6dc",
@@ -44797,6 +45147,47 @@
    ]
   },
   {
+   "id": "c40f90841d5e",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "两个以上的(不包括两个)同类型网络互连时，则选用（）进行网络互联。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "42",
+    "number": "41"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "中继器"
+    },
+    {
+     "key": "B",
+     "text": "网桥"
+    },
+    {
+     "key": "C",
+     "text": "路由器"
+    },
+    {
+     "key": "D",
+     "text": "集线器"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "42",
+     "number": "41"
+    }
+   ],
+   "duplicateOf": "cfca4e1942f5"
+  },
+  {
    "id": "f7f351bf315f",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -44875,6 +45266,47 @@
      "number": "43"
     }
    ]
+  },
+  {
+   "id": "692bcac3c3aa",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘移频自动闭塞系统补偿电容采用（）进行现场设置。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "45",
+    "number": "44"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "△法"
+    },
+    {
+     "key": "B",
+     "text": "每100米装一个"
+    },
+    {
+     "key": "C",
+     "text": "等差法"
+    },
+    {
+     "key": "D",
+     "text": "等间距法"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "45",
+     "number": "44"
+    }
+   ],
+   "duplicateOf": "8adb9ac4dad5"
   },
   {
    "id": "d97b3436dafb",
@@ -45117,6 +45549,47 @@
    ]
   },
   {
+   "id": "e2a63cb18076",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "下列设备中（）不需要UPS供电。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "52",
+    "number": "52"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "联锁主机"
+    },
+    {
+     "key": "B",
+     "text": "监控子系统打印机"
+    },
+    {
+     "key": "C",
+     "text": "控制台分机"
+    },
+    {
+     "key": "D",
+     "text": "输入分机"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "52",
+     "number": "52"
+    }
+   ],
+   "duplicateOf": "05dd1e248815"
+  },
+  {
    "id": "6badf1946d35",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -45195,6 +45668,47 @@
      "number": "54"
     }
    ]
+  },
+  {
+   "id": "4e8416f182bf",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "在局域网中各个节点计算机之间的通信线路是通过（）接入计算机的。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "55",
+    "number": "55"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "串行输入口"
+    },
+    {
+     "key": "B",
+     "text": "第一并行输入口"
+    },
+    {
+     "key": "C",
+     "text": "第二并行输入口"
+    },
+    {
+     "key": "D",
+     "text": "网卡"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "55",
+     "number": "55"
+    }
+   ],
+   "duplicateOf": "2a5296456c87"
   },
   {
    "id": "71e785d11c24",
@@ -45433,6 +45947,47 @@
    ]
   },
   {
+   "id": "23d999305721",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "发现病毒后，比较彻底的清除方式是（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "62",
+    "number": "62"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "格式化磁盘"
+    },
+    {
+     "key": "B",
+     "text": "删除磁盘文件"
+    },
+    {
+     "key": "C",
+     "text": "用杀毒软件处理"
+    },
+    {
+     "key": "D",
+     "text": "用查毒软件处理"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "62",
+     "number": "62"
+    }
+   ],
+   "duplicateOf": "f8cc642a1bee"
+  },
+  {
    "id": "b84b18382111",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -45511,6 +46066,47 @@
      "number": "64"
     }
    ]
+  },
+  {
+   "id": "21d7f709f062",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "操作系统的主要功能是（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "65",
+    "number": "65"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "进行数据处理"
+    },
+    {
+     "key": "B",
+     "text": "实现软、硬件转换"
+    },
+    {
+     "key": "C",
+     "text": "把源程序转换为目标程序"
+    },
+    {
+     "key": "D",
+     "text": "管理系统所有的软、硬件资源"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "65",
+     "number": "65"
+    }
+   ],
+   "duplicateOf": "badab33979dc"
   },
   {
    "id": "74ee96950026",
@@ -45631,6 +46227,88 @@
      "number": "68"
     }
    ]
+  },
+  {
+   "id": "fbf53941e2f4",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "能够使轨道继电器释放的（）值称为该轨道电路的分路灵敏度。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "69",
+    "number": "69"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "最小分路电阻"
+    },
+    {
+     "key": "B",
+     "text": "最大分路电阻"
+    },
+    {
+     "key": "C",
+     "text": "最小分路电流"
+    },
+    {
+     "key": "D",
+     "text": "最大分路电流"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "69",
+     "number": "69"
+    }
+   ],
+   "duplicateOf": "933e3c4b4dab"
+  },
+  {
+   "id": "7dc359facbc0",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "局域网的网络硬件主要包括网络服务器、工作站、（）、通信介质。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "70",
+    "number": "70"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "计算机"
+    },
+    {
+     "key": "B",
+     "text": "网卡"
+    },
+    {
+     "key": "C",
+     "text": "网络拓朴结构"
+    },
+    {
+     "key": "D",
+     "text": "网络协议"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "70",
+     "number": "70"
+    }
+   ],
+   "duplicateOf": "67c303ea2a9d"
   },
   {
    "id": "6e220727d841",
@@ -45913,6 +46591,47 @@
    ]
   },
   {
+   "id": "dcf37569a551",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘移频自动闭塞系统发送器共采用（）CPU同时工作。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "78",
+    "number": "78"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "1组"
+    },
+    {
+     "key": "B",
+     "text": "2组"
+    },
+    {
+     "key": "C",
+     "text": "3组"
+    },
+    {
+     "key": "D",
+     "text": "4组"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "78",
+     "number": "78"
+    }
+   ],
+   "duplicateOf": "50626d3ab6e5"
+  },
+  {
    "id": "114c8e4d1b54",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -45993,6 +46712,47 @@
    ]
   },
   {
+   "id": "5912cebeee1f",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "电源屏继电器电源应为直流24V，当回路负载在70%-80%范围内变化时，输出应稳定在（）范围。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "81",
+    "number": "81"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "24V±0.5V"
+    },
+    {
+     "key": "B",
+     "text": "24V±0.86V"
+    },
+    {
+     "key": "C",
+     "text": "24V±0.9V"
+    },
+    {
+     "key": "D",
+     "text": "24V±1V"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "81",
+     "number": "81"
+    }
+   ],
+   "duplicateOf": "984b5b3004ba"
+  },
+  {
    "id": "fc8f08eb384b",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -46031,6 +46791,47 @@
      "number": "82"
     }
    ]
+  },
+  {
+   "id": "83edeaf11716",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "（）不是串联谐振电路的特征。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "83",
+    "number": "83"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "电容中电流等于电感中的电流"
+    },
+    {
+     "key": "B",
+     "text": "电阻上的电压等于电路中的端电压"
+    },
+    {
+     "key": "C",
+     "text": "电感、电容上的电压UC=UL=QU(Q为品质因数)"
+    },
+    {
+     "key": "D",
+     "text": "谐振时电路阻抗最小，为纯阻性，电流最大"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "83",
+     "number": "83"
+    }
+   ],
+   "duplicateOf": "c1ae739445c0"
   },
   {
    "id": "0d7d2d906297",
@@ -46473,6 +47274,88 @@
    ]
   },
   {
+   "id": "fe28096f6a13",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A型轨道电路电缆芯线全程对地绝缘大于（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "95",
+    "number": "96"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "1MΩ"
+    },
+    {
+     "key": "B",
+     "text": "2MΩ"
+    },
+    {
+     "key": "C",
+     "text": "3MΩ"
+    },
+    {
+     "key": "D",
+     "text": "4MΩ"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "95",
+     "number": "96"
+    }
+   ],
+   "duplicateOf": "0457812ace4f"
+  },
+  {
+   "id": "b2dc7893a703",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘轨道电路应能实现全程断轨检查，主轨道断轨时,“轨出1”电压不大于（）,轨道继电器可靠落下。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "96",
+    "number": "98"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "110mV"
+    },
+    {
+     "key": "B",
+     "text": "120mV"
+    },
+    {
+     "key": "C",
+     "text": "130mV"
+    },
+    {
+     "key": "D",
+     "text": "140mV"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "96",
+     "number": "98"
+    }
+   ],
+   "duplicateOf": "86fa7160dff1"
+  },
+  {
    "id": "cfbc9149e19a",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -46511,6 +47394,47 @@
      "number": "99"
     }
    ]
+  },
+  {
+   "id": "b2d40b735f6d",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘轨道电路应能实现全程断轨检查，小轨道断轨时,“轨出2”电压不大于（）,轨道继电器可靠落下。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "98",
+    "number": "100"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "43mV"
+    },
+    {
+     "key": "B",
+     "text": "53mV"
+    },
+    {
+     "key": "C",
+     "text": "63mV"
+    },
+    {
+     "key": "D",
+     "text": "73mV"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "98",
+     "number": "100"
+    }
+   ],
+   "duplicateOf": "f061f4fefbe1"
   },
   {
    "id": "9ee6aca151a5",
@@ -46593,6 +47517,47 @@
    ]
   },
   {
+   "id": "ca6cf9d786f8",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "区间信号电源屏，区间轨道、站内电码化输出电压为直流（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "101",
+    "number": "103"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "22～25V"
+    },
+    {
+     "key": "B",
+     "text": "23～27V"
+    },
+    {
+     "key": "C",
+     "text": "23.5～27.5V"
+    },
+    {
+     "key": "D",
+     "text": "24～28V"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "101",
+     "number": "103"
+    }
+   ],
+   "duplicateOf": "ebbaf74486a6"
+  },
+  {
    "id": "850b25b4e21f",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -46671,6 +47636,47 @@
      "number": "105"
     }
    ]
+  },
+  {
+   "id": "98ac13440648",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘轨道电路小轨道信息通过（）区段接收器处理，通过小轨道条件（XG、XGH）送回本区段接收器，作为小轨道检查条件（XGJ、XGJH）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "104",
+    "number": "106"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "前方相邻"
+    },
+    {
+     "key": "B",
+     "text": "后方相邻"
+    },
+    {
+     "key": "C",
+     "text": "本区段"
+    },
+    {
+     "key": "D",
+     "text": "本区段与前方相邻"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "104",
+     "number": "106"
+    }
+   ],
+   "duplicateOf": "a3be98337b33"
   },
   {
    "id": "0adb431b0e4e",
@@ -46791,6 +47797,48 @@
      "number": "109"
     }
    ]
+  },
+  {
+   "id": "d7a53f7175d9",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "（）不是并联谐振电路的特征。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "108",
+    "number": "110"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "电容中电流等于电感中的电流"
+    },
+    {
+     "key": "B",
+     "text": "电阻上的电压等于电路中的端电压"
+    },
+    {
+     "key": "C",
+     "text": "电感、电容上的电流IC=IL=QI(Q为品质因数)"
+    },
+    {
+     "key": "D",
+     "text": "谐振时电路阻抗最大，Z=L/RC，电流最小"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "108",
+     "number": "110"
+    }
+   ],
+   "duplicateOf": "fe7460cd522e",
+   "answerConflict": true
   },
   {
    "id": "76ba4c79cfca",
@@ -47233,6 +48281,47 @@
    ]
   },
   {
+   "id": "aaf1827b1453",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "如果把电解电容器的极性接反，则会使（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "120",
+    "number": "123"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "电容量增大"
+    },
+    {
+     "key": "B",
+     "text": "电容量减少"
+    },
+    {
+     "key": "C",
+     "text": "容抗增大"
+    },
+    {
+     "key": "D",
+     "text": "电容器击穿损坏"
+    }
+   ],
+   "answer": "D",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "120",
+     "number": "123"
+    }
+   ],
+   "duplicateOf": "394e45049b75"
+  },
+  {
    "id": "41ab7b986cd9",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -47311,6 +48400,47 @@
      "number": "125"
     }
    ]
+  },
+  {
+   "id": "696d6bb2f5a9",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "线圈中的感应电动势大小与线圈中（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "123",
+    "number": "126"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "磁通的大小成正比"
+    },
+    {
+     "key": "B",
+     "text": "磁通的大小成反比"
+    },
+    {
+     "key": "C",
+     "text": "磁通的大小无关，而与磁通的变化率成正比"
+    },
+    {
+     "key": "D",
+     "text": "磁通的大小无关，而与磁通的变化率成反比"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "123",
+     "number": "126"
+    }
+   ],
+   "duplicateOf": "a394f58be90a"
   },
   {
    "id": "eadf180be2e6",
@@ -47553,6 +48683,47 @@
    ]
   },
   {
+   "id": "829ca7ec3f1b",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "电阻串联可以（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "130",
+    "number": "133"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "分压"
+    },
+    {
+     "key": "B",
+     "text": "分流"
+    },
+    {
+     "key": "C",
+     "text": "阻抗"
+    },
+    {
+     "key": "D",
+     "text": "容抗"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "130",
+     "number": "133"
+    }
+   ],
+   "duplicateOf": "9b71ebbfb571"
+  },
+  {
    "id": "e0c37e2c0d39",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -47753,6 +48924,47 @@
    ]
   },
   {
+   "id": "ded0aa5f0c52",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A型无绝缘移频自动闭塞系统，一般条件下，按（）道碴电阻设计，实现轨道电路与SPT传输电缆的匹配连接。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "136",
+    "number": "139"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "0.1～1.0Ω·km"
+    },
+    {
+     "key": "B",
+     "text": "0.2～1.0Ω·km"
+    },
+    {
+     "key": "C",
+     "text": "0.3～1.0Ω·km"
+    },
+    {
+     "key": "D",
+     "text": "0.4～1.0Ω·km"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "136",
+     "number": "139"
+    }
+   ],
+   "duplicateOf": "12c47867610b"
+  },
+  {
    "id": "f0b372fbc45d",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -47791,6 +49003,47 @@
      "number": "140"
     }
    ]
+  },
+  {
+   "id": "32b8077a3980",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "当输入电源屏的交流电源在＋15％～－20％范围变化时，经稳压(调压)后的电源允许波动范围应不大于（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "138",
+    "number": "141"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "±1％"
+    },
+    {
+     "key": "B",
+     "text": "±2％"
+    },
+    {
+     "key": "C",
+     "text": "±3％"
+    },
+    {
+     "key": "D",
+     "text": "±4％"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "138",
+     "number": "141"
+    }
+   ],
+   "duplicateOf": "1732333da44d"
   },
   {
    "id": "2dc30800e421",
@@ -48033,6 +49286,47 @@
    ]
   },
   {
+   "id": "466598709db3",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A型无绝缘移频自动闭塞系统,故障转换时间（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "145",
+    "number": "148"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "小于等于1S"
+    },
+    {
+     "key": "B",
+     "text": "大于等于1.6S"
+    },
+    {
+     "key": "C",
+     "text": "小于等于1.6S"
+    },
+    {
+     "key": "D",
+     "text": "大于等于1.4S"
+    }
+   ],
+   "answer": "C",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "145",
+     "number": "148"
+    }
+   ],
+   "duplicateOf": "1739ffb67a83"
+  },
+  {
    "id": "43f2404e39ce",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -48073,6 +49367,47 @@
    ]
   },
   {
+   "id": "0c6b684289fa",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A无绝缘轨道电路分路状态在最不利条件下,在2000Hz轨道电路区段任意一处用0.15Ω标准分路线分路,短路电流不小于（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "147",
+    "number": "150"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "400mA"
+    },
+    {
+     "key": "B",
+     "text": "500mA"
+    },
+    {
+     "key": "C",
+     "text": "600mA"
+    },
+    {
+     "key": "D",
+     "text": "700mA"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "147",
+     "number": "150"
+    }
+   ],
+   "duplicateOf": "7baa78cc93b8"
+  },
+  {
    "id": "2dc3e0d0e1cc",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -48111,6 +49446,47 @@
      "number": "151"
     }
    ]
+  },
+  {
+   "id": "ec6fe24240dc",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "在轨道电路限流电阻作用之一是：当轨道电路送电端轨面()时保护送电电源不会被烧坏。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "149",
+    "number": "152"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "断轨"
+    },
+    {
+     "key": "B",
+     "text": "短路"
+    },
+    {
+     "key": "C",
+     "text": "开路"
+    },
+    {
+     "key": "D",
+     "text": "生锈"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "149",
+     "number": "152"
+    }
+   ],
+   "duplicateOf": "3e9d5f21770a"
   },
   {
    "id": "fb11390e8933",
@@ -48193,6 +49569,47 @@
    ]
   },
   {
+   "id": "48970f83113e",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "ZPW-2000A在无绝缘轨道区段，在每一个轨道区段设置一个起到平衡牵引电流的（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "152",
+    "number": "155"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "调谐单元"
+    },
+    {
+     "key": "B",
+     "text": "空芯线圈"
+    },
+    {
+     "key": "C",
+     "text": "扼流变压器"
+    },
+    {
+     "key": "D",
+     "text": "补偿电容"
+    }
+   ],
+   "answer": "B",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "152",
+     "number": "155"
+    }
+   ],
+   "duplicateOf": "9b16bb8badee"
+  },
+  {
    "id": "55065003707b",
    "bankId": "jieye",
    "bank": "新职题库",
@@ -48271,6 +49688,47 @@
      "number": "157"
     }
    ]
+  },
+  {
+   "id": "616844ca8019",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "计算机中信息存储的最小单位是（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "155",
+    "number": "158"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "位"
+    },
+    {
+     "key": "B",
+     "text": "字长"
+    },
+    {
+     "key": "C",
+     "text": "字"
+    },
+    {
+     "key": "D",
+     "text": "字节"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "155",
+     "number": "158"
+    }
+   ],
+   "duplicateOf": "0d79d44ad552"
   },
   {
    "id": "1e599fbc1cbf",
@@ -48391,6 +49849,47 @@
      "number": "161"
     }
    ]
+  },
+  {
+   "id": "c8126a92c385",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "对于半波整流电路，整流系数为（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "159",
+    "number": "162"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "0.45"
+    },
+    {
+     "key": "B",
+     "text": "0.6"
+    },
+    {
+     "key": "C",
+     "text": "0.75"
+    },
+    {
+     "key": "D",
+     "text": "0.9"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "159",
+     "number": "162"
+    }
+   ],
+   "duplicateOf": "3bee1b8b6ed3"
   },
   {
    "id": "094e4ca6b629",
@@ -48631,6 +50130,47 @@
      "number": "168"
     }
    ]
+  },
+  {
+   "id": "f59a720795e7",
+   "bankId": "jieye",
+   "bank": "新职题库",
+   "type": "single",
+   "stem": "并联谐振又叫（）。",
+   "source": {
+    "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+    "sheet": "Sheet1",
+    "row": "166",
+    "number": "169"
+   },
+   "options": [
+    {
+     "key": "A",
+     "text": "电流谐振"
+    },
+    {
+     "key": "B",
+     "text": "电压谐振"
+    },
+    {
+     "key": "C",
+     "text": "电感谐振"
+    },
+    {
+     "key": "D",
+     "text": "电容谐振"
+    }
+   ],
+   "answer": "A",
+   "sources": [
+    {
+     "file": "【】2024年铁路信号工新职题库（250915） -4.xlsx",
+     "sheet": "Sheet1",
+     "row": "166",
+     "number": "169"
+    }
+   ],
+   "duplicateOf": "dbd694278115"
   },
   {
    "id": "f7dec5a32fa1",
