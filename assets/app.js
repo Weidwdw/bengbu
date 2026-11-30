@@ -68,7 +68,7 @@
   function defaultState() {
     return {
       version: 2,
-      settings: { theme: "light", font: "md", autoNext: true, autoNextTouched: false },
+      settings: { theme: "light", font: "md", autoNext: true, autoNextTouched: false, shuffleOptions: false },
       session: null,
       wrong: {},
       favorites: [],
@@ -90,6 +90,7 @@
         base.settings.autoNext = !!data.settings.autoNext;
         base.settings.autoNextTouched = true;
       }
+      base.settings.shuffleOptions = !!data.settings.shuffleOptions;
     }
 
     if (data.stats && typeof data.stats === "object") {
@@ -489,7 +490,10 @@
   function explanationHtml(q, open) {
     var text = getExplanation(q);
     if (!text) {
-      text = explanationStatusText() + "\n正确答案：" + CORE.correctText(q);
+      text = explanationStatusText() + "\n正确答案：" + correctDisplayText(q);
+    }
+    if (getRoute() === "practice" && state.settings.shuffleOptions && (q.type === "single" || q.type === "multi")) {
+      text = "选项已打乱：解析中的 A/B/C/D 按原题顺序，选项旁“原X”可对照。\n\n" + text;
     }
     return '<details class="explain"' + (open ? " open" : "") + ">" +
       "<summary>AI 解析 <span class=\"ai-badge\">AI</span></summary>" +
@@ -967,14 +971,43 @@
     }).length;
   }
 
+  function displayKeyFor(q, key) {
+    if (getRoute() !== "practice") return key;
+    var found = displayedOptions(q).filter(function (item) { return item.origKey === key; })[0];
+    return found ? found.displayKey : key;
+  }
+
+  function correctDisplayText(q) {
+    if (getRoute() !== "practice" || (q.type !== "single" && q.type !== "multi")) {
+      return CORE.correctText(q);
+    }
+    if (q.type === "single") {
+      var label = displayKeyFor(q, q.answer);
+      return label + ". " + CORE.optionText(q, q.answer) + (label !== q.answer ? "（原" + q.answer + "）" : "");
+    }
+    return String(q.answer).split("").map(function (key) {
+      var label = displayKeyFor(q, key);
+      return label + ". " + CORE.optionText(q, key) + (label !== key ? "（原" + key + "）" : "");
+    }).join("；");
+  }
+
   function userAnswerText(q, a) {
     if (!a) return "";
     if (q.type === "fill") {
       return (a.values || []).map(function (v) { return String(v || "").trim() || "—"; }).join("；");
     }
     if (q.type === "judge") return a.value === "Y" ? "正确" : a.value === "N" ? "错误" : "";
-    if (q.type === "multi") return a.value || "";
-    if (q.type === "single") return a.value ? a.value + ". " + CORE.optionText(q, a.value) : "";
+    if (q.type === "multi") {
+      if (getRoute() === "practice") {
+        return String(a.value || "").split("").map(function (key) { return displayKeyFor(q, key); }).join("");
+      }
+      return a.value || "";
+    }
+    if (q.type === "single") {
+      if (!a.value) return "";
+      var label = displayKeyFor(q, a.value);
+      return label + ". " + CORE.optionText(q, a.value) + (label !== a.value ? "（原" + a.value + "）" : "");
+    }
     if (q.type === "short") return a.selfLabel ? "自评：" + a.selfLabel : "未自评";
     return "";
   }
@@ -1001,9 +1034,54 @@
     save();
   }
 
+  function optionSeed(text) {
+    var h = 2166136261;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function displayedOptions(q) {
+    var opts = (q.options || []).slice();
+    var canShuffle = state.settings.shuffleOptions &&
+      (q.type === "single" || q.type === "multi") && opts.length > 1;
+    if (!canShuffle) {
+      return opts.map(function (opt) {
+        return { opt: opt, displayKey: opt.key, origKey: opt.key };
+      });
+    }
+    var seed = optionSeed(String((state.session && state.session.id) || "preview") + "|" + q.id);
+    for (var i = opts.length - 1; i > 0; i--) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      var j = seed % (i + 1);
+      var tmp = opts[i];
+      opts[i] = opts[j];
+      opts[j] = tmp;
+    }
+    return opts.map(function (opt, index) {
+      return {
+        opt: opt,
+        displayKey: "ABCDEFGH"[index] || String(index + 1),
+        origKey: opt.key
+      };
+    });
+  }
+
+  function displayedKeyMap(q) {
+    var map = {};
+    displayedOptions(q).forEach(function (item, index) {
+      map[item.displayKey] = item.origKey;
+      map[String(index + 1)] = item.origKey;
+    });
+    return map;
+  }
+
   function singleOptionsHtml(q, a, showAnswer) {
     var selected = a && a.value;
-    return '<div class="options js-options">' + (q.options || []).map(function (opt) {
+    return '<div class="options js-options">' + displayedOptions(q).map(function (item) {
+      var opt = item.opt;
       var cls = "option";
       var mark = "";
       if (showAnswer) {
@@ -1018,7 +1096,8 @@
         cls += " selected";
       }
       return '<button class="' + cls + '" type="button" data-opt="' + opt.key + '"' + (showAnswer ? " disabled" : "") + ">" +
-        '<span class="option-key">' + opt.key + "</span>" +
+        '<span class="option-key">' + item.displayKey + "</span>" +
+        (item.displayKey !== item.origKey ? '<span class="option-orig">原' + item.origKey + "</span>" : "") +
         '<span class="option-text">' + esc(opt.text) + "</span>" + mark +
         "</button>";
     }).join("") + "</div>";
@@ -1040,7 +1119,8 @@
 
   function multiOptionsHtml(q, a, showAnswer) {
     var selected = (a && (a.selected || String(a.value || "").split(""))) || [];
-    return '<div class="options js-options">' + (q.options || []).map(function (opt) {
+    return '<div class="options js-options">' + displayedOptions(q).map(function (item) {
+      var opt = item.opt;
       var cls = "option";
       var mark = "";
       if (showAnswer) {
@@ -1055,7 +1135,8 @@
         cls += " selected";
       }
       return '<button class="' + cls + '" type="button" data-opt="' + opt.key + '"' + (showAnswer ? " disabled" : "") + ">" +
-        '<span class="option-key">' + opt.key + "</span>" +
+        '<span class="option-key">' + item.displayKey + "</span>" +
+        (item.displayKey !== item.origKey ? '<span class="option-orig">原' + item.origKey + "</span>" : "") +
         '<span class="option-text">' + esc(opt.text) + "</span>" + mark +
         "</button>";
     }).join("") + "</div>";
@@ -1117,7 +1198,7 @@
         "</div>";
     }
     if (isStudy) {
-      return '<div class="feedback"><div class="feedback-line">正确答案</div><div class="answer-line"><b>' + esc(CORE.correctText(q)) + "</b></div></div>";
+      return '<div class="feedback"><div class="feedback-line">正确答案</div><div class="answer-line"><b>' + esc(correctDisplayText(q)) + "</b></div></div>";
     }
     if (!a || !a.submitted) return "";
     if (q.type === "fill") {
@@ -1128,13 +1209,13 @@
       return '<div class="feedback ' + (a.correct ? "ok" : "no") + '">' +
         '<div class="feedback-line">' + (a.correct ? "回答正确" : "回答错误") + "</div>" +
         (partLine ? '<div class="answer-line">' + partLine + "</div>" : "") +
-        '<div class="answer-line">正确答案：<b>' + esc(CORE.correctText(q)) + "</b></div>" +
+        '<div class="answer-line">正确答案：<b>' + esc(correctDisplayText(q)) + "</b></div>" +
         (!a.correct ? '<div class="answer-line">你的答案：' + esc(userAnswerText(q, a)) + "</div>" : "") +
         "</div>";
     }
     return '<div class="feedback ' + (a.correct ? "ok" : "no") + '">' +
       '<div class="feedback-line">' + (a.correct ? "回答正确" : "回答错误") + "</div>" +
-      (!a.correct ? '<div class="answer-line">正确答案：<b>' + esc(CORE.correctText(q)) + "</b></div>" : "") +
+      (!a.correct ? '<div class="answer-line">正确答案：<b>' + esc(correctDisplayText(q)) + "</b></div>" : "") +
       (!a.correct && userAnswerText(q, a) ? '<div class="answer-line">你的答案：' + esc(userAnswerText(q, a)) + "</div>" : "") +
       "</div>";
   }
@@ -1575,6 +1656,8 @@
           '<div class="setting-control"><div class="font-grid">' + fontCardsHtml() + "</div></div></div>" +
         '<div class="setting-row"><div class="setting-main"><div class="setting-title">答对自动下一题</div><div class="setting-desc">单选、判断答对后自动跳；大题不跳</div></div>' +
           '<div class="setting-control"><button class="toggle' + (state.settings.autoNext ? " on" : "") + '" type="button" data-action="toggle-auto-next" aria-label="答对自动下一题"></button></div></div>' +
+        '<div class="setting-row"><div class="setting-main"><div class="setting-title">打乱选项</div><div class="setting-desc">单选、多选顺序随机；解析仍按原题字母</div></div>' +
+          '<div class="setting-control"><button class="toggle' + (state.settings.shuffleOptions ? " on" : "") + '" type="button" data-action="toggle-shuffle" aria-label="打乱选项"></button></div></div>' +
         '<div class="setting-row"><div class="setting-main"><div class="setting-title">安装到桌面</div><div class="setting-desc">' + esc(installStatusText()) + '</div></div>' +
           '<div class="setting-control"><button class="btn btn-soft" type="button" data-action="install-app">' + esc(installButtonLabel()) + "</button></div></div>" +
       "</section>" +
@@ -1800,6 +1883,11 @@
         save();
         if (el) el.classList.toggle("on", state.settings.autoNext);
         break;
+      case "toggle-shuffle":
+        state.settings.shuffleOptions = !state.settings.shuffleOptions;
+        save();
+        if (el) el.classList.toggle("on", state.settings.shuffleOptions);
+        break;
       case "export":
         exportData();
         break;
@@ -1968,7 +2056,7 @@
     if (state.session.mode === "study") return;
 
     if (q.type === "single") {
-      var map = { A: "A", B: "B", C: "C", D: "D", "1": "A", "2": "B", "3": "C", "4": "D" };
+      var map = displayedKeyMap(q);
       if (map[upper]) {
         e.preventDefault();
         submitChoice(map[upper]);
@@ -1982,9 +2070,10 @@
         submitChoice("N");
       }
     } else if (q.type === "multi") {
-      if (["A", "B", "C", "D"].indexOf(upper) !== -1) {
+      var multiMap = displayedKeyMap(q);
+      if (multiMap[upper]) {
         e.preventDefault();
-        toggleMulti(upper);
+        toggleMulti(multiMap[upper]);
       } else if (key === "Enter") {
         e.preventDefault();
         submitMulti();
